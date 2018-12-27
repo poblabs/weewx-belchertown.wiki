@@ -38,5 +38,4 @@ Restart WeeWX. You're ready to [enable the show_appTemp or show_windRun options]
 
 ---
 
-* Note you can keep or remove the `user.extensions.schema_extended` section from Step 3 in weewx.conf after the database has been extended since the weewx schema is obtained dynamically from the database upon restarts. Basically if the column exists, WeeWX will calculate it. It doesn't hurt anything to leave it alone though. 
-
+* Note you can either keep the `user.extensions.schema_extended` section from Step 3 in weewx.conf or revert it back to `schemas.wview.schema` after the database has been extended following step 5. WeeWX's schema is obtained dynamically from the database upon restarts so basically if the database column exists, WeeWX will calculate it. I'd recommend leaving it alone though.
