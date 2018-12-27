@@ -26,7 +26,7 @@ Take a backup copy of your weewx.conf and set it to the side.
 
 Edit weewx.conf and update it to use our new database schema. 
 
-Under `[DataBindings]`, look for `[[dest_binding]]`, then look for `schema = schemas.wview.schema`. Replace this whole line with 
+Under `[DataBindings]`, look for `[[wx_binding]]`, then look for `schema = schemas.wview.schema`. Replace this whole line with 
 
 `schema = user.extensions.schema_extended`
 
