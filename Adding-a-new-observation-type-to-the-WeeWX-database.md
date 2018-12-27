@@ -31,9 +31,31 @@ Under `[DataBindings]`, look for `[[dest_binding]]`, then look for `schema = sch
 `schema = user.extensions.schema_extended`
 
 ### Step 4
-Rebuild your database with new daily archive tables. Run `sudo wee_database --rebuild-daily`.
+Let WeeWX recreate your database to a new database, and have it copy the data. 
+
+Run `sudo wee_database weewx.conf --reconfigure` - You will need to specify the full path to weewx.conf (e.g. /home/weewx/weewx.conf or /etc/weewx/weewx.conf)
 
 ### Step 5
+Shuffle the databases around so that the new database from Step 4 is now your production database. 
+
+If you're using SQLite change directories to where your SQLite database is and run
+
+`mv weewx.sdb_new weewx.sdb`
+
+If you're using MySQL:
+
+```
+mysql -u <username> --password=<mypassword>
+mysql> DROP DATABASE weewx;                             # Delete the old database
+mysql> CREATE DATABASE weewx;                           # Create a new one with the same name
+mysql> RENAME TABLE weewx_new.archive TO weewx.archive; # Rename to the nominal name
+```
+
+### Step 6
+
+Rebuild your database with new daily archive tables. Run `sudo wee_database --rebuild-daily`.
+
+### Step 7
 Restart WeeWX. You're ready to [enable the show_appTemp or show_windRun options](https://github.com/poblabs/weewx-belchertown#general-options) in the Belchertown skin. 
 
 ---
