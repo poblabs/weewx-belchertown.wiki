@@ -107,7 +107,7 @@ Additionally Wind direction is associated with the right vertical axis (`yAxis=1
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
-![Wind Plot](https://github.com/poblab/weewx-belchertown/blob/master/assets/windplot.png)
+![Wind Plot](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windplot.png)
 ### Wind Rose ###
 ```
 [[roseplt]]
@@ -116,7 +116,7 @@ Here's an example of how the plot specified by the settings above looks:
 ```
 A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]`.
  A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
-![Wind Rose](https://github.com/poblab/weewx-belchertown/blob/master/assets/windrose.png)
+![Wind Rose](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windrose.png)
 
 <a name="tips"></a>
 ## 7. Tips ##
