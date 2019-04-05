@@ -9,7 +9,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 1. [Belchertown Graphs Quick Start Guide](#quickstart)
 2. [Capabilities of the new charting methodology built into Belchertown](#capabilities)
 3. [The key files used for defining plots](#keyfiles)
-4. [The structure of the **graphs.com** file](#filestructure)
+4. [The structure of the **graphs.conf** file](#filestructure)
 5. [The syntax used to define the plots displayed](#syntax)
 6. [Examples of graph definitions](#examples)
 7. [Some Tips](#tips)
