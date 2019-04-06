@@ -82,24 +82,26 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
 ## 6. Example plot definitions ##
 ### Wind Graph with scatter, area, and line plots ###
 ```
-[[windplt]]
-    # The combined Wind Chart works best in this configuration
-    title = Wind Speed and Direction
-    yaxis_min = 0
-    [[[windDir]]]
-        zIndex = 2
-        yAxis = 1
-        yaxis_max = 360
-        lineWidth = 0
-        [[[[marker]]]]
-            enabled = true
-        [[[[states]]]]
-            [[[[[hover]]]]]
+    [[windplt]]
+        # The combined Wind Chart works best in this configuration
+        title = Wind Speed and Direction
+        yaxis_min = 0
+        [[[windDir]]]
+            zIndex = 2
+            yAxis = 1
+            yaxis_max = 360
+            lineWidth = 0
+            # This plot is to be shown on the Graphs Week page. So here we override the timespan default aggregate type to one specific to this chart
+            aggregate_type = avg
+            [[[[marker]]]]
+                enabled = true
+            [[[[states]]]]
+                [[[[[hover]]]]]
                     lineWidthPlus = 0
-    [[[windGust]]]
-        zIndex = 1
-    [[[windSpeed]]]
-        type = area
+        [[[windGust]]]
+            zIndex = 1
+        [[[windSpeed]]]
+           type = area
 ```
 This plot definition has three observations on one graph. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`). 
 
