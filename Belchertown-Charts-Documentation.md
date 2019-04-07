@@ -143,15 +143,15 @@ The defaults in this skin have proven to be a good baseline for the number of ch
 The built in "rain" observation actually counts "bucket tips". The chart generated for this observation will show when the bucket tipped and that's all.
 Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the graph's time period, showing you the total rain for that time period.
 
-- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that weewx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `y_label`. Within your chart group, add `y_label = Your Label Here` and the chart will display this text. For example in this chart configuration maxSolarRad is the last observation, so that will be what's used for the yAxis label. Since weewx doesn't have a label for maxSolarRad built-in, it'll be an empty `()` on the chart. So in this example you can see I'm adding my own custom label. 
+- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that weewx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `y_label`. Within your chart group, add `y_label = Your Label Here` and the chart will display this text. For example in this chart configuration maxSolarRad is the last observation, so that will be what's used for the yAxis label. Since weewx doesn't have a label for maxSolarRad built-in, it'll be an empty `()` on the chart. So in this example you can see I'm adding my own custom label for that observation.
 
 ```
     [[solarRadGraph]]
         title = Solar Radiation
-        y_label = W/m²
         [[[radiation]]]
             name = Solar Radiation
         [[[maxSolarRad]]]
+            y_label = "W/m²"
             name = Theoretical Max Solar Radiation
 ```
 
