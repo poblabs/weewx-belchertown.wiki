@@ -143,6 +143,19 @@ The defaults in this skin have proven to be a good baseline for the number of ch
 The built in "rain" observation actually counts "bucket tips". The chart generated for this observation will show when the bucket tipped and that's all.
 Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the graph's time period, showing you the total rain for that time period.
 
+- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that weewx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `y_label`. Within your chart group, add `y_label = Your Label Here` and the chart will display this text. For example in this chart configuration maxSolarRad is the last observation, so that will be what's used for the yAxis label. Since weewx doesn't have a label for maxSolarRad built-in, it'll be an empty `()` on the chart. So in this example you can see I'm adding my own custom label. 
+
+```
+    [[solarRadGraph]]
+        title = Solar Radiation
+        y_label = W/m²
+        [[[radiation]]]
+            name = Solar Radiation
+        [[[maxSolarRad]]]
+            name = Theoretical Max Solar Radiation
+```
+
+
 - It is possible to specify different plots (and/or plot definitions) on the Belchertown front page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, first add `highcharts_frontpage_graphgroup = frontpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You then add a new Chart Group section in **graphs.conf** called `[frontpage]`. Under this section add the graphs you want plotted on the frontpage with their associated options.
 
 - Similarly to the above, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
