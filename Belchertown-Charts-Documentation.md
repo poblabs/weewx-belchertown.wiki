@@ -110,6 +110,9 @@ Additionally Wind direction is associated with the right vertical axis (`yAxis=1
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
 ![Wind Plot](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windplot.png)
+
+---
+
 ### Wind Rose ###
 ```
 [[roseplt]]
@@ -119,6 +122,35 @@ Here's an example of how the plot specified by the settings above looks:
 A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]`.
  A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
 ![Wind Rose](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windrose.png)
+
+---
+
+### UV and Solar Radiation
+```
+[[solarRadGraph]]
+    title = Solar Radiation and  UV Index
+    [[[radiation]]]
+       name = Solar Radiation
+       zIndex = 1
+       color = "#ffc83f"
+    [[[maxSolarRad]]]
+        name = Theoretical Max Solar Radiation
+        type = area
+        color = "#f7f2b4"
+        y_label = "W/m2"
+    [[[UV]]]
+        yAxis = 1
+        yaxis_min = 0
+        yaxis_max = 14
+        color = "#90ed7d"
+        y_label = "UV"
+        name = UV Index
+        zIndex = 2
+```
+
+This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your weewx schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this graph. Thanks to Belchertown user @41south for this great graph combination!
+
+![UV and Solar Radiation](https://github.com/poblabs/weewx-belchertown/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
 <a name="tips"></a>
 ## 7. Tips ##
