@@ -152,6 +152,102 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 ![UV and Solar Radiation](https://github.com/poblabs/weewx-belchertown/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
+### To graph days ago
+
+You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
+
+### To graph weeks ago
+
+You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 week ago for the full week. Use `time_ago = 7` to graph a single week plots from the 7th week ago for that full week. 
+
+### To graph months ago
+
+You can also use `time_length = months_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 month ago for the full month. Use `time_ago = 7` to graph a single month plots from the 7th month ago for that full month. 
+
+### To graph years ago
+
+You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will graph the plots for 1 year ago for the full year. Use `time_ago = 3` to graph a single year plots from the 3rd year ago for that full year. 
+
+### To graph a specific day
+```
+[halloween2017]
+    button_text = "October 31, 2017"
+    time_length = day_specific
+    month_specific = 10
+    day_specific = 31
+    year_specific = 2017
+    gapsize = 300000
+    title = "Halloween 2017"
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+```
+
+This configuration uses `time_length = day_specific` which has supporting options of `month_specific` which specifies the month, `day_specific` which specifies the day of the month and `year_specific` which specifies the year. All 3 combined will chart the temperature plots from October 31, 2017 from your database. 
+
+### To graph a specific month
+```
+[august2016]
+    # Chart Timespan Defaults
+    title = August 2016
+    button_text = August 2016
+    time_length = month_specific
+    month_specific = 8
+    year_specific = 2016
+    type = spline
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+    gapsize = 86400000
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            zIndex = 1
+            name = Max Temperature
+            color = red
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            color = "#7cb5ec"
+```
+
+This configuration uses `time_length = month_specific` which has supporting options of `month_specific` which specifies the month and `year_specific` which specifies the year. All 2 combined will chart the temperature plots from August 1 through August 31, 2016 from your database. 
+
+### To graph a specific year
+```
+[2018]
+    # Chart Timespan Defaults
+    title = 2018
+    button_text = 2018
+    type = spline
+    time_length = year_specific
+    year_specific = 2018
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+    gapsize = 86400000
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            zIndex = 1
+            name = Max Temperature
+            color = red
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            color = "#7cb5ec"
+```
+
+This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
+
 <a name="tips"></a>
 ## 7. Tips ##
 - ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
