@@ -152,6 +152,28 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 ![UV and Solar Radiation](https://github.com/poblabs/weewx-belchertown/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
+### Stacked Column Graph
+```
+[stackedTest]
+    title = Lightning
+    time_length = year
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+    gapsize = 86400000
+    type = column
+
+    [[chart1]]
+        title = Lightning
+        [[[lightning_strikes]]]
+            name = Lightning
+            stacking = normal
+        [[[avg_distance]]]
+            name = Average Distance
+            stacking = normal
+```
+
+![image](https://user-images.githubusercontent.com/3484775/57575952-136b7e80-7423-11e9-9957-57bd737d4126.png)
+
 ### To graph days ago
 
 You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
