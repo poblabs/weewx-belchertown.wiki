@@ -178,6 +178,27 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
 
+```
+[yesterday]
+    # Chart Timespan Defaults
+    title = Yesterday
+    show_button = true
+    button_text = Yesterday
+    time_length = days_ago
+    time_ago = 1
+    gapsize = 300000
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            zIndex = 1
+            name = Temperature
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+            color = "#91e8e1"
+```
+
 ### To graph weeks ago
 
 You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 week ago for the full week. Use `time_ago = 7` to graph a single week plots from the 7th week ago for that full week. 
@@ -189,6 +210,32 @@ You can also use `time_length = months_ago` with supporting option of `time_ago 
 ### To graph years ago
 
 You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will graph the plots for 1 year ago for the full year. Use `time_ago = 3` to graph a single year plots from the 3rd year ago for that full year. 
+
+```
+[lastyear]
+    # Chart Timespan Defaults
+    title = Last Year
+    show_button = true
+    button_text = Last Year
+    type = spline
+    time_length = years_ago
+    time_ago = 1
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+    gapsize = 86400000
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            zIndex = 1
+            name = Max Temperature
+            color = red
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            color = "#7cb5ec"
+```
 
 ### To graph a specific day
 ```
