@@ -80,6 +80,66 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
 
 <a name="examples"></a>
 ## 6. Example plot definitions ##
+
+### Tooltip date time formatting
+Highcharts uses moment.js' string format to convert the time into a display format you like. The formats you can use are at https://momentjs.com/docs/#/parsing/string-format/. 
+
+Add `tooltip_date_format` to the graph group, and define the time format you want. `LLL` in the example below is locale aware and will adjust the day and months around based on your locale. For example in my locale it will show `May 15 2019 9:00 AM` as an example. If you do not want locale, and rather specify your own format for day/month, you can use `DD/MM` which will give you `31/05`. 
+
+![image](https://user-images.githubusercontent.com/3484775/57779527-3c766280-76f4-11e9-81a4-bdb07e2b70ae.png)
+
+```
+[day]
+    # Chart Timespan Defaults
+    title = Today
+    show_button = true
+    button_text = Today
+    time_length = today
+    tooltip_date_format = "LLL"
+    gapsize = 300000
+
+    [[chart1]]
+        title = Temperature
+        ..........
+```
+
+### Observation number formatting
+
+The number formats (decimals, decimal point and thousands separator) are automatically detected by the skin and defined by the locale on your system. If you want to do an override for a specific graph observation you can use the `numberFormat` option for that observation. 
+
+Here you can see barometer is defined to use 5 decimals, using `.` as the decimal point and `,` as the thousands separator. The tooltip hover and the y axis labels are updated.
+
+![image](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
+
+```
+[day]
+... graph group options ...
+    [[chart4]]
+        title = Barometer
+        [[[barometer]]]
+            color = "#BECC00"
+            [[[[numberFormat]]]]
+                decimals = 5
+                decimalPoint = "."
+                thousandsSep = ","
+```
+
+In this example below, I am letting weewx define how many decimals from weewx.conf's StringFormats section (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character). 
+
+![image](https://user-images.githubusercontent.com/3484775/57779133-8579e700-76f3-11e9-8fef-2c36d6f8c303.png)
+
+```
+[day]
+... graph group options ...
+    [[chart4]]
+        title = Barometer
+        [[[barometer]]]
+            color = "#BECC00"
+            [[[[numberFormat]]]]
+                decimalPoint = ","
+                thousandsSep = ""
+```
+
 ### Wind Graph with scatter, area, and line plots ###
 ```
     [[windplt]]
