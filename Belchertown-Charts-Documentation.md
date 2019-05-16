@@ -387,6 +387,10 @@ This configuration uses `time_length = month_specific` which has supporting opti
 
 This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
 
+### To graph all times in your datbase
+
+Using `time_length = all` will create a chart from the first record in your database to the last.
+
 <a name="tips"></a>
 ## 7. Tips ##
 - ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
