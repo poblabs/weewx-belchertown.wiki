@@ -86,6 +86,16 @@ Highcharts uses moment.js' string format to convert the time into a display form
 
 Add `tooltip_date_format` to the graph group, and define the time format you want. `LLL` in the example below is locale aware and will adjust the day and months around based on your locale. For example in my locale it will show `May 15 2019 9:00 AM` as an example. If you do not want locale, and rather specify your own format for day/month, you can use `DD/MM` which will give you `31/05`. 
 
+If the locale aware string formats aren't working for you then go long hand with the formatting. For example if you want `Wednesday 15 May 20:25` you would use this formatting: `dddd DD MMM HH:mm`. 
+
+Explanation (this comes right from the moment.js documentation):
+
+* `dddd` gives you full day name, like Saturday. `ddd` would give you short day name like Sat
+* `DD` would give you the day's date as a number with a leading 0, like 05. If you want just 5 it would be `D`
+* `MMM` gives you the short name of the month like "Jan". If you want "January" it'd be `MMMM`
+* `HH` is the hour in 24 hour format with a leading 0, like 02. If you don't want the leading 0 it would be `H`.
+* `mm` is the minute with a leading 0, like 08. If you don't want the leading 0, use `m`.
+
 ![image](https://user-images.githubusercontent.com/3484775/57779527-3c766280-76f4-11e9-81a4-bdb07e2b70ae.png)
 
 ```
