@@ -244,6 +244,35 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 ![image](https://user-images.githubusercontent.com/3484775/57575952-136b7e80-7423-11e9-9957-57bd737d4126.png)
 
+### Mirrored Chart
+If you want to show a bar chart that has values on both sides of the 0 xAxis, you can use the example below. This will show positive numbers below the 0, allowing you to show multiple observations in a "mirror".  The key is to use the `stacking` option, and the `mirrored_value` option. 
+
+**Note**: These observations in this example are not part of weewx. You would have to expand your weewx database to include energy values like this. That process is not covered under the Belchertown skin scope.
+
+```
+[[chart6]]
+    title = Energy
+    type = column
+    [[[totalEnergyConsumption]]]
+        stacking = "normal"
+        name = Consumed
+    [[[totalEnergyImport]]]
+        stacking = "normal"
+        mirrored_value = true
+        name = Imported
+        color = '#d33682'
+    [[[totalEnergyGenerated]]]
+        stacking = "normal"
+        name = Generated
+        color = '#e4d354'
+    [[[totalEnergyExported]]]
+        stacking = "normal"
+        mirrored_value = true
+        name = Exported
+        color = '#90ed7d'
+```
+![image](https://user-images.githubusercontent.com/8311761/57806758-0699a400-771d-11e9-88c8-640788e4966e.png)
+
 ### To graph days ago
 
 You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
