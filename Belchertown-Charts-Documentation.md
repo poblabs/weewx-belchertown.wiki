@@ -6,14 +6,36 @@ This file, **graphs.conf**, is located in the **skins/Belchertown** directory an
 
 Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.conf** does not exist, a default set of graphs will be displayed. Editing **graphs.conf**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
-1. [Belchertown Graphs Quick Start Guide](#quickstart)
-2. [Capabilities of the new charting methodology built into Belchertown](#capabilities)
-3. [The key files used for defining plots](#keyfiles)
-4. [The structure of the **graphs.conf** file](#filestructure)
-5. [The syntax used to define the plots displayed](#syntax)
-6. [Examples of graph definitions](#examples)
-7. [Some Tips](#tips)
-8. [How to ask for help if you encounter problems](#help)
+  * [1. Quick Start](#1-quick-start)
+  * [2. Capabilities](#2-capabilities)
+  * [3. Key Files](#3-key-files)
+  * [4. File Structure](#4-file-structure)
+  * [5. Syntax within graphs.conf](#5-syntax-within-graphsconf)
+  * [6. Example plot definitions](#6-example-plot-definitions)
+    + [Tooltip date time formatting](#tooltip-date-time-formatting)
+    + [Observation number and string formatting](#observation-number-and-string-formatting)
+    + [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter--area--and-line-plots)
+    + [Wind Rose](#wind-rose)
+    + [UV and Solar Radiation](#uv-and-solar-radiation)
+    + [Stacked Column Graph](#stacked-column-graph)
+    + [Mirrored Chart](#mirrored-chart)
+    + [To graph days ago](#to-graph-days-ago)
+    + [To graph weeks ago](#to-graph-weeks-ago)
+    + [To graph months ago](#to-graph-months-ago)
+    + [To graph years ago](#to-graph-years-ago)
+    + [To graph a specific day](#to-graph-a-specific-day)
+    + [To graph a specific month](#to-graph-a-specific-month)
+    + [To graph a specific year](#to-graph-a-specific-year)
+    + [To graph all times in your datbase](#to-graph-all-times-in-your-datbase)
+    + [yAxis Labels](#yaxis-labels)
+      - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
+      - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
+      - [Multiple yAxis Labels defined but not for the last observation](#multiple-yaxis-labels-defined-but-not-for-the-last-observation)
+      - [Multiple yAxis Labels defined for all observations](#multiple-yaxis-labels-defined-for-all-observations)
+      - [Removing a yAxis label](#removing-a-yaxis-label)
+      - [An unknown observation and it's label](#an-unknown-observation-and-it-s-label)
+  * [7. Tips](#7-tips)
+  * [8. What to do if you need help](#8-what-to-do-if-you-need-help)
 
 <a name=quickstart></a>
 ## 1. Quick Start ##
@@ -113,7 +135,7 @@ Explanation (this comes right from the moment.js documentation):
         ..........
 ```
 
-### Observation number formatting
+### Observation number and string formatting
 
 The number formats (decimals, decimal point and thousands separator) are automatically detected by the skin and defined by the locale on your system. If you want to do an override for a specific graph observation you can use the `numberFormat` option for that observation. 
 
@@ -419,6 +441,176 @@ This configuration uses `time_length = year_specific` which has supporting optio
 ### To graph all times in your datbase
 
 Using `time_length = all` will create a chart from the first record in your database to the last.
+
+### yAxis Labels
+
+yAxis label is defined top down. Meaning the last observation in the group will override the others. 
+
+#### No yAxisLabel override defined
+
+In this example there are no `yAxisLabel` overrides defined, so the yAxis label is taken from the last observation in the group which is dewpoint. 
+
+```
+[homepage]
+    # Chart Timespan Defaults
+    show_button = false
+    button_text = Homepage
+    time_length = today
+    gapsize = 300000
+    title = Today Since Midnight.
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+            color = gray
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58375972-8c8fc900-7f2d-11e9-9388-2227d1a9a3a3.png)
+
+#### yAxis Label Override at the top of the observation group
+
+Since we have defined a `yAxisLabel` at the top of the observation chart group, it will be used instead of any of the observation labels. 
+
+```
+[homepage]
+    # Chart Timespan Defaults
+    show_button = false
+    button_text = Homepage
+    time_length = today
+    gapsize = 300000
+    title = Today Since Midnight.
+
+    [[chart1]]
+        title = Temperature
+        yAxisLabel = "Example Label At The Top (°F)" 
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+            color = gray
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58375980-b34dff80-7f2d-11e9-8bfa-b3626b74311b.png)
+
+#### Multiple yAxis Labels defined but not for the last observation
+
+If you have multiple `yAxisLabel`s defined, the bottom one in the group will win - even if that bottom observation does not have a yAxisLabel defined. Because it's top down, the last observation will win the label. Take this example which has 3 defined, yet the output is for Dew Point. That's because Dew Point's default label is applied. 
+
+To fix this, specify a yAxisLabel for dewpoint that would be what you want for the yAxis label. 
+
+```
+[homepage]
+    # Chart Timespan Defaults
+    show_button = false
+    button_text = Homepage
+    time_length = today
+    gapsize = 300000
+    title = Today Since Midnight.
+    
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+            yAxisLabel = "yAxisLabel inside temperature"
+        [[[windchill]]]
+            yAxisLabel = "yAxisLabel inside windchill"
+        [[[heatindex]]]
+            yAxisLabel = "yAxisLabel inside heatindex"
+        [[[dewpoint]]]
+            color = gray
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58376033-d7f6a700-7f2e-11e9-9277-1e4c480febe5.png)
+
+#### Multiple yAxis Labels defined for all observations
+
+As with the example above, we add the yAxisLabel to the last observation and now that label is what becomes the label for the yAxis. 
+
+```
+[homepage]
+    # Chart Timespan Defaults
+    show_button = false
+    button_text = Homepage
+    time_length = today
+    gapsize = 300000
+    title = Today Since Midnight.
+    
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+            yAxisLabel = "yAxisLabel inside temperature"
+        [[[windchill]]]
+            yAxisLabel = "yAxisLabel inside windchill"
+        [[[heatindex]]]
+            yAxisLabel = "yAxisLabel inside heatindex"
+        [[[dewpoint]]]
+            yAxisLabel = "yAxisLabel inside dewpoint"
+            color = gray
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58376046-2dcb4f00-7f2f-11e9-951f-4d83a4a94dc1.png)
+
+#### Removing a yAxis label
+
+If you want to remove the yAxis label all together, you can set the yAxisLabel to `""` and define it at the top of the observation group that you want to be blank. Take this example below:
+
+```
+[homepage]
+    # Chart Timespan Defaults
+    show_button = false
+    button_text = Homepage
+    time_length = today
+    gapsize = 300000
+    title = Today Since Midnight.
+
+    [[chart1]]
+        title = Temperature
+        yAxisLabel = ""
+        [[[outTemp]]]
+            name = Temperature
+            zIndex = 1
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+            color = gray
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58376158-a9c69680-7f31-11e9-8027-82c74129b6b8.png)
+
+#### An unknown observation and it's label
+
+This will have NO yAxis label since `lightning_strikes` and `avg_distance` are not a known built-in weewx observation - so there's no label or unit label. 
+
+Setting the yAxis label is easy! Just see one of the examples above. 
+
+```
+    [[lightninggroupby]]
+        title = Lightning Strikes This Year
+        time_length = year
+        xaxis_groupby = month
+        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+
+        [[[lightning_strikes]]]
+            name = Lightning
+            type = column
+            stacking = normal
+        [[[avg_distance]]]
+            name = Average Distance
+            type = column
+            stacking = normal
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58376141-2dcc4e80-7f31-11e9-8779-ea7726ebcbed.png)
 
 <a name="tips"></a>
 ## 7. Tips ##
