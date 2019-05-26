@@ -4,6 +4,10 @@
 
 ---
 
+### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) You must be running weewx 3.9 or newer!
+
+---
+
 ### English
 # Upgrading from an older version
 **Belchertown 1.0 has portions that have been completely rewritten and files renamed. It is not recommended to upgrade from an older version to 1.0.** 
