@@ -62,3 +62,27 @@ Au final la version 1.0 contient 4 graphiques par défaut qui sont différents d
 
 ---
 ### Español
+
+# Actualización desde una versión anterior
+
+Belchertown 1.0 tiene partes de su código totalmente reescritas y ficheros renombrados. No es recomendable actualizar desde una versión anterior a la 1.0.
+
+Desinstala cualquier versión anterior e realiza una instalación nueva con estas instrucciones.
+
+1. Haz un backup del fichero weewx.conf o guarda la sección `[[Belchertown]]` `[[[Extras]]]`, lo necesitarás más tarde.
+2. Desinstala Belchertown con el comando `wee_extension --uninstall Belchertown`. Ejecuta `wee_extension --list` para asegurarte de que se ha desintalado.
+3. Comprueba manualmente el directorio `weewx/skins` para comprobar que no existen los directorios `Belchertown` y `Highcharts_Belchertown`. Si existen elimínalos.
+4. En el directorio `bin/user` elimina `belchertown.py` y `belchertown_highchartsSearchX.py` si existen.
+5. Ahora edita weewx.conf y busca la sección `[StdReport]`. Elimina las secciones `[[Belchertown]]` y `[[Highcharts_Belchertown]]`. Guarda tu sección Extras `[[Belchertown]]` para poner después de la instalación de la versión 1.0.
+6. Descarga Belchertown 1.0 y ejecuta `wee_extension --install weewx-belchertown-1.0.tar.gz`.
+7. Reconfigura tu `[[Belchertown]]` Extras en weewx.conf, asegúrate de que no falta la variable `belchertown_root_url`.
+8. Reinicia el servicio weewx y espera que se genere el informe.
+Gráficas
+
+# Graficas
+
+[Wiki de gráficos](https://github.com/poblabs/weewx-belchertown/wiki/Belchertown-Charts-Documentation)
+
+La mayoría de los cambios en la versión 1.0 son en las gráficas. El sistema de gráficas fué reescrito y es más eficiente. El subskin `Highcharts_Belchertown` ha sido eliminado.
+
+El resultado es que la versión 1.0 incluye 4 gráficas por defecto que se muestran diferente que en versiones anteriores. Para añadir, cambiar o eliminar gráficas por favor lee el [Wiki de gráficos](https://github.com/poblabs/weewx-belchertown/wiki/Belchertown-Charts-Documentation). Se explica como crear tu propio `graphs.conf` y comenzasr a editar tus gráficas para mostrar observaciones personalizadas.
