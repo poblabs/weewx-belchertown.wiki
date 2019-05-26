@@ -13,7 +13,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
   * [5. Syntax within graphs.conf](#5-syntax-within-graphsconf)
   * [6. Example plot definitions](#6-example-plot-definitions)
     + [Tooltip date time formatting](#tooltip-date-time-formatting)
-    + [Decimal point, thousands grouping and the number of digits after the decimal point (string formatting)](#decimal-point--thousands-grouping-and-the-number-of-digits-after-the-decimal-point--string-formatting-)
+    + [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
     + [Example Chart Types](#example-chart-types)
       - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter--area--and-line-plots)
       - [Wind Rose](#wind-rose)
@@ -137,7 +137,7 @@ Explanation (this comes right from the moment.js documentation):
         ..........
 ```
 
-### Decimal point, thousands grouping and the number of digits after the decimal point (string formatting)
+### Decimal point, thousands grouping and the number of digits after the decimal point - string formatting
 
 The number format (**decimals, decimal point and thousands separator**) are **automatically detected** by the skin and **defined by the locale on your system**. If you want to do an override for a specific graph observation you can use the `numberFormat` option for that observation. 
 
