@@ -14,19 +14,21 @@ Although specifying and defining the graphs and charts displayed can seem comple
   * [6. Example plot definitions](#6-example-plot-definitions)
     + [Tooltip date time formatting](#tooltip-date-time-formatting)
     + [Observation number and string formatting](#observation-number-and-string-formatting)
-    + [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter--area--and-line-plots)
-    + [Wind Rose](#wind-rose)
-    + [UV and Solar Radiation](#uv-and-solar-radiation)
-    + [Stacked Column Graph](#stacked-column-graph)
-    + [Mirrored Chart](#mirrored-chart)
-    + [To graph days ago](#to-graph-days-ago)
-    + [To graph weeks ago](#to-graph-weeks-ago)
-    + [To graph months ago](#to-graph-months-ago)
-    + [To graph years ago](#to-graph-years-ago)
-    + [To graph a specific day](#to-graph-a-specific-day)
-    + [To graph a specific month](#to-graph-a-specific-month)
-    + [To graph a specific year](#to-graph-a-specific-year)
-    + [To graph all times in your datbase](#to-graph-all-times-in-your-datbase)
+    + [Example Chart Types](#example-chart-types)
+      - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter--area--and-line-plots)
+      - [Wind Rose](#wind-rose)
+      - [UV and Solar Radiation](#uv-and-solar-radiation)
+      - [Stacked Column Graph](#stacked-column-graph)
+      - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
+    + [Time Scales for Charts](#time-scales-for-charts)
+      - [To graph days ago](#to-graph-days-ago)
+      - [To graph weeks ago](#to-graph-weeks-ago)
+      - [To graph months ago](#to-graph-months-ago)
+      - [To graph years ago](#to-graph-years-ago)
+      - [To graph a specific day](#to-graph-a-specific-day)
+      - [To graph a specific month](#to-graph-a-specific-month)
+      - [To graph a specific year](#to-graph-a-specific-year)
+      - [To graph all times in your datbase](#to-graph-all-times-in-your-datbase)
     + [yAxis Labels](#yaxis-labels)
       - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
       - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
@@ -172,7 +174,9 @@ In this example below, I am letting weewx define how many decimals from weewx.co
                 thousandsSep = ""
 ```
 
-### Wind Graph with scatter, area, and line plots ###
+### Example Chart Types
+
+#### Wind Graph with scatter, area, and line plots
 ```
     [[windplt]]
         # The combined Wind Chart works best in this configuration
@@ -205,7 +209,7 @@ Here's an example of how the plot specified by the settings above looks:
 
 ---
 
-### Wind Rose ###
+#### Wind Rose
 ```
 [[roseplt]]
     title = Wind Rose
@@ -217,7 +221,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 
 ---
 
-### UV and Solar Radiation
+#### UV and Solar Radiation
 ```
 [[solarRadGraph]]
     title = Solar Radiation and  UV Index
@@ -244,7 +248,7 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 ![UV and Solar Radiation](https://github.com/poblabs/weewx-belchertown/blob/master/assets/solar_uv_mixed_area_plot.jpg)
 
-### Stacked Column Graph
+#### Stacked Column Graph
 ```
 [stackedTest]
     title = Lightning
@@ -266,7 +270,7 @@ This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 c
 
 ![image](https://user-images.githubusercontent.com/3484775/57575952-136b7e80-7423-11e9-9957-57bd737d4126.png)
 
-### Mirrored Chart
+#### Mirrored Stacked Column Chart
 If you want to show a bar chart that has values on both sides of the 0 xAxis, you can use the example below. This will show positive numbers below the 0, allowing you to show multiple observations in a "mirror".  The key is to use the `stacking` option, and the `mirrored_value` option. 
 
 **Note**: These observations in this example are not part of weewx. You would have to expand your weewx database to include energy values like this. That process is not covered under the Belchertown skin scope.
@@ -295,7 +299,8 @@ If you want to show a bar chart that has values on both sides of the 0 xAxis, yo
 ```
 ![image](https://user-images.githubusercontent.com/8311761/57806758-0699a400-771d-11e9-88c8-640788e4966e.png)
 
-### To graph days ago
+### Time Scales for Charts
+#### To graph days ago
 
 You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
 
@@ -320,15 +325,15 @@ You can also use `time_length = days_ago` with supporting option of `time_ago = 
             color = "#91e8e1"
 ```
 
-### To graph weeks ago
+#### To graph weeks ago
 
 You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 week ago for the full week. Use `time_ago = 7` to graph a single week plots from the 7th week ago for that full week. 
 
-### To graph months ago
+#### To graph months ago
 
 You can also use `time_length = months_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 month ago for the full month. Use `time_ago = 7` to graph a single month plots from the 7th month ago for that full month. 
 
-### To graph years ago
+#### To graph years ago
 
 You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will graph the plots for 1 year ago for the full year. Use `time_ago = 3` to graph a single year plots from the 3rd year ago for that full year. 
 
@@ -358,7 +363,7 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
             color = "#7cb5ec"
 ```
 
-### To graph a specific day
+#### To graph a specific day
 ```
 [halloween2017]
     button_text = "October 31, 2017"
@@ -381,7 +386,7 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
 
 This configuration uses `time_length = day_specific` which has supporting options of `month_specific` which specifies the month, `day_specific` which specifies the day of the month and `year_specific` which specifies the year. All 3 combined will chart the temperature plots from October 31, 2017 from your database. 
 
-### To graph a specific month
+#### To graph a specific month
 ```
 [august2016]
     # Chart Timespan Defaults
@@ -410,7 +415,7 @@ This configuration uses `time_length = day_specific` which has supporting option
 
 This configuration uses `time_length = month_specific` which has supporting options of `month_specific` which specifies the month and `year_specific` which specifies the year. All 2 combined will chart the temperature plots from August 1 through August 31, 2016 from your database. 
 
-### To graph a specific year
+#### To graph a specific year
 ```
 [2018]
     # Chart Timespan Defaults
@@ -438,7 +443,7 @@ This configuration uses `time_length = month_specific` which has supporting opti
 
 This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
 
-### To graph all times in your datbase
+#### To graph all times in your datbase
 
 Using `time_length = all` will create a chart from the first record in your database to the last.
 
