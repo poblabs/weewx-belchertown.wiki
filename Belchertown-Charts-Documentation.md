@@ -6,12 +6,24 @@ This file, **graphs.conf**, is located in the **skins/Belchertown** directory an
 
 Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.conf** does not exist, a default set of graphs will be displayed. Editing **graphs.conf**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
-  * [1. Quick Start](#1-quick-start)
-  * [2. Capabilities](#2-capabilities)
-  * [3. Key Files](#3-key-files)
-  * [4. File Structure](#4-file-structure)
-  * [5. Syntax within graphs.conf](#5-syntax-within-graphsconf)
-  * [6. Example plot definitions](#6-example-plot-definitions)
+  * [Introduction](#introduction)
+  * [Quick Start](#quick-start)
+  * [Capabilities](#capabilities)
+  * [Key Files](#key-files)
+  * [File Structure](#file-structure)
+  * [Syntax within graphs.conf](#syntax-within-graphs.conf)
+  * [Some useful configuration settings](#some-useful-configuration-settings)
+    + [observation_type](#observation-type)
+    + [aggregate_type](#aggregate-type)
+    + [type](#type)
+    + [yAxis](#yaxis)
+    + [yaxis_min and yaxis_max](#yaxis-min-and-yaxis-max)
+    + [yaxis_softmin and yaxis_softmax](#yaxis-softmin-and-yaxis-softmax)
+    + [gapSize](#gapsize)
+    + [connectNulls](#connectnulls)
+    + [zIndex](#zindex)
+    + [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
+  * [Example plot definitions](#example-plot-definitions)
     + [Tooltip date time formatting](#tooltip-date-time-formatting)
     + [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
     + [Example Chart Types](#example-chart-types)
@@ -28,7 +40,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
       - [To graph a specific day](#to-graph-a-specific-day)
       - [To graph a specific month](#to-graph-a-specific-month)
       - [To graph a specific year](#to-graph-a-specific-year)
-      - [To graph all times in your datbase](#to-graph-all-times-in-your-datbase)
+      - [To graph all times in your database](#to-graph-all-times-in-your-database)
     + [yAxis Labels](#yaxis-labels)
       - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
       - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
@@ -36,11 +48,10 @@ Although specifying and defining the graphs and charts displayed can seem comple
       - [Multiple yAxis Labels defined for all observations](#multiple-yaxis-labels-defined-for-all-observations)
       - [Removing a yAxis label](#removing-a-yaxis-label)
       - [An unknown observation and it's label](#an-unknown-observation-and-it-s-label)
-  * [7. Tips](#7-tips)
-  * [8. What to do if you need help](#8-what-to-do-if-you-need-help)
+  * [Tips](#tips)
+  * [What to do if you need help](#what-to-do-if-you-need-help)
 
-<a name=quickstart></a>
-## 1. Quick Start ##
+## Quick Start
 
 The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` *stanza* of weewx.conf.
 
@@ -50,8 +61,7 @@ The **graphs.conf.example** (and **graphs.conf** copy of it) have a number of co
 
 If you make a mistake changing items in the **graphs.conf** file, you may end up with ***no*** graphs being generated. In this case, if you can't locate the error causing the issue, you can always just delete the file and make a fresh copy of it from **graphs.conf.example**.
 
-<a name="capabilities"></a>
-## 2. Capabilities ##
+## Capabilities
 
 1. Define the timeframe for the graph so it will begin either a specific number of seconds prior to current time, or to start at the beginning of the current day, week, month or year.
 2. Choose the order of the graphs displayed.
@@ -64,15 +74,13 @@ If you make a mistake changing items in the **graphs.conf** file, you may end up
 9. Display a special radial wind rose plot that shows the percentage of time  wind was blowing from each of sixteen directions over the plot's duration.
 10. Other specifications such as determining how much of a gap in data will show as a gap in the plotted line, determining which line is on top of others when multiple observations are plotted on a single graph and y-axis minimum and maximum values.
 
-<a name="keyfiles"></a>
-## 3. Key Files ##
+## Key Files
 
 There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are **graphs.conf.example** and **graphs.conf**. Both are located in the Belchertown skins directory. This is typically /etc/weewx/skins/Belchertown in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used setup.py, the files are located in /home/weewx/skins/Belchertown.
 
 Upon installation, **graphs.conf.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If the* ***graphs.conf*** *file is not present in the skins/Belchertown directory, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
 
-<a name="filestructure"></a> 
-## 4. File Structure ##
+## File Structure
 
 The file structure of both **graphs.conf.example** and **graphs.conf** are the same and straight-forward. Comment lines are preceded by the \# symbol. 
 
@@ -82,8 +90,7 @@ Next come the observations and their settings for each of the graphs to be plott
 
 That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
-<a name="syntax"></a>
-## 5. Syntax within graphs.conf  ##
+## Syntax within graphs.conf
 
 - First are some global default settings including the aggregate_type. Aggregate_type determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. *Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode.* So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
@@ -102,8 +109,92 @@ Under each of the four **Chart group** *stanzas* is a series of lower level stan
 
 The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors and revert any errors. If worse comes to worst, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
 
-<a name="examples"></a>
-## 6. Example plot definitions ##
+## Some useful configuration settings
+
+### observation_type
+You do not need to specify this configuration item frequently since it is automatically pulled from the chart's "observation to be plotted" section in the above infographic. However, if you want to show the same observation twice on the same chart, then you need to use this. For example, to show outTemp twice - once for min, and once for max, then you would define it similar to the below. Since you cannot have duplicate names within the `[bracket]` you have to give the observation a unique name, but you define the observation with `observation_type`
+
+```
+        [[[outTemp]]]
+            zIndex = 1
+            name = Max Temperature
+            color = red
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            color = "#7cb5ec"
+```
+### aggregate_type 
+* Example config: `aggregate_type = max`
+
+This defines the aggregate of the chart values. Valid options are `None`, `avg`, `sum`, `min`, `max`
+
+### type
+* Example config: `type = spline`
+
+This is the Highcharts chart type. Some valid ones are `line`, `spline`, `columns`, `area`, `scatter`. There's more which may work (like `bar`) - check the Highcharts type documentation.
+
+### yAxis
+* Example Config: `yAxis = 1`
+
+By placing yAxis under the observation type, this means you want to associate that data to a different yAxis. There are two you can use. For example, this is typically used to show rain totals on left side of the chart, and rain rate on the right side of the chart.
+
+PLEASE NOTE: For best results, define your yAxis = 1 in the first observation for the chart. See Rain Chart defaults within `graphs.conf.example`.
+
+* yAxis = 0 (default): observation will show on the left side of the chart.
+* yAxis = 1: observation will show on the right side of the chart. 
+
+### yaxis_min and yaxis_max
+* Example config: 
+```
+yaxis_min = 0
+yaxis_max = 100
+```
+This allows you to define a min and max for the yAxis values. These can be used together or independent of each other. 
+
+### yaxis_softmin and yaxis_softmax
+```
+yaxis_softmin = 50
+yaxis_softmax = 70
+```
+
+Just like with the `yaxis_min` and `yaxis_max` this allows you to define the min and max on the yAxis, however (taken right from the Highcharts documentation): if the series data minimum is greater than this, the axis will stay at this minimum, but if the series data minimum is lower, the axis will flex to show all data.
+
+### gapSize
+* Example config: `gapSize = 3600000`
+
+The gapSize setting is defined in milliseconds and will show a gap if the time between two points is equal to or greater than the value of the gapSize. For example, if your `archive_interval` from weewx.conf is 300 seconds (5 minutes), then it makes sense to show a gap for any point that is larger than 5 minutes **on the day chart** since that aggregate is 5 minutes. This indicates that this point in time is missing, and there's no data to graph. 
+
+For something like the week charts, that `aggregate_interval` is 3600 seconds (or 1 day), so the `gapSize` should be `3600000` to represent 1 day in milliseconds. Which means if the time between two points is greater than 1 day it will show a gap to represent that no data is available. 
+
+### connectNulls
+* Example config: `connectNulls = true`
+
+In addition to `gapSize`, if your sensor **purposefully** does not send data at the same interval as the rest of the chart plots (for example a solar energy meter that reports in once an hour, but your `aggregate_interval` is every 5 minutes), you can enable the connectNulls option to connect the line between the two plots if there's a gap from gapSize. 
+
+![connectNulls](https://user-images.githubusercontent.com/3484775/57467913-73123000-7251-11e9-9230-b261cdeee1ef.png)
+
+### zIndex
+* Example config: `zIndex = 1`
+
+The zIndex allows you to bring chart points to the front or back of other points. 
+
+### Almost every Highcharts Series options are accepted!
+If you find an option that isn't documented here, but is on the [Highcharts documentation for Series data configurations](https://api.highcharts.com/highcharts/series), it'll most likely be accepted to work. For example, if you want to change the line width on hover, you can do this below. 
+
+`windDir` will become the Highcharts series, and anything underneath is series data options. Like this one for the [states hover lineWidthPlus option](https://api.highcharts.com/highcharts/plotOptions.series.marker.states.hover). 
+
+```
+        [[[windDir]]]
+            [[[[states]]]]
+                [[[[[hover]]]]]
+                        lineWidthPlus = 0
+```
+
+I encourage you to make as many unique charts as you can then share them with the community!
+
+## Example plot definitions
 
 ### Tooltip date time formatting
 Highcharts uses moment.js' string format to convert the time into a display format you like. The formats you can use are at https://momentjs.com/docs/#/parsing/string-format/. 
@@ -443,7 +534,7 @@ This configuration uses `time_length = month_specific` which has supporting opti
 
 This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
 
-#### To graph all times in your datbase
+#### To graph all times in your database
 
 Using `time_length = all` will create a chart from the first record in your database to the last.
 
@@ -617,8 +708,7 @@ Setting the yAxis label is easy! Just see one of the examples above.
 
 ![image](https://user-images.githubusercontent.com/3484775/58376141-2dcc4e80-7f31-11e9-8779-ea7726ebcbed.png)
 
-<a name="tips"></a>
-## 7. Tips ##
+## Tips
 - ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
 The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system. 
 
@@ -656,8 +746,7 @@ The weewx archive type `"rain"` actually counts "bucket tips". That is, when the
 
 - Additionally, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
 
-<a name="help"></a>
-## 8. What to do if you need help ##
+## What to do if you need help
 If your charts aren't rendering properly, enable the `belchertown_debug` setting in your skin.conf and restart weewx. Then run a `wee_reports` (or wait for an archive interval). Using your browsers Developer Tools ([Chrome](https://developers.google.com/web/tools/chrome-devtools/console/), [Firefox](https://developer.mozilla.org/en-US/docs/Tools/Browser_Console), [Edge](https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide/console)) open the JavaScript console and refresh your page. This console will have a lot of information which can help you determine what may have went wrong. Such as a malformed graphs.conf, a graph group missing, etc. Check these debug messages first to see if it can clue you in to what may have went wrong. 
 
 The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
