@@ -12,7 +12,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Capabilities](#capabilities)
 - [Key Files](#key-files)
 - [File Structure](#file-structure)
-- [Syntax within graphs.conf](#syntax-within-graphsconf)
+- [Syntax within graphs.conf](#syntax-within-graphs.conf)
 - [Some useful configuration settings](#some-useful-configuration-settings)
     - [observation_type](#observation_type)
     - [aggregate_type](#aggregate_type)
@@ -169,6 +169,28 @@ Just like with the `yaxis_min` and `yaxis_max` this allows you to define the min
 * Example Config: `yaxis_tickinterval = 0.1`
 
 The tick interval is the interval of the numbers on the y axis. For example with a tick interval of 0.01, the y axis numbers would show 29.92, 29.91, 29.00 - intervals of 0.01. A tick interval of 5 would show the y axis of 0, 5, 10, 15, etc.
+
+Here is an example of `tick_interval = 0.01`
+
+```
+[homepage]
+    [[barometerchartname]]
+        [[[barometer]]]
+            yaxis_tickinterval = 0.01
+```
+
+![tick interval 0.01](https://user-images.githubusercontent.com/3484775/58594944-147f1700-823d-11e9-94c6-5eaa49fea433.png)
+
+And here is an example of `tick_interval = 0.1`
+
+```
+[homepage]
+    [[barometerchartname]]
+        [[[barometer]]]
+            yaxis_tickinterval = 0.1
+```
+
+![tick interval 0.1](https://user-images.githubusercontent.com/3484775/58595072-7b9ccb80-823d-11e9-92ec-ff98225e3b21.png)
 
 ### gapSize
 * Example config: `gapSize = 3600000`
