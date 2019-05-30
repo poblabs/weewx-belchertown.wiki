@@ -126,7 +126,7 @@ Series Number | Belchertown Default| Preview | [Highcharts Default](https://api.
 #5 | Pink | ![](https://via.placeholder.com/28/dd3497/dd3497) | Purple | ![](https://via.placeholder.com/28/8085e9/8085e9)
 #6 | Yellow | ![](https://via.placeholder.com/28/e4d354/e4d354) | Pink | ![](https://via.placeholder.com/28/f15c80/f15c80)
 #7 | Dark Blue | ![](https://via.placeholder.com/28/268bd2/268bd2) | Yellow | ![](https://via.placeholder.com/28/e4d354/e4d354)
-#8 | Red-Orange| ![](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green | ![](https://via.placeholder.com/28/2b908f/2b908f)
+#8 | Red| ![](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green | ![](https://via.placeholder.com/28/2b908f/2b908f)
 #9 | Dark Purple | ![](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red | ![](https://via.placeholder.com/28/f45b5b/f45b5b)
 #10 | Dark Green | ![](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue | ![](https://via.placeholder.com/28/91e8e1/91e8e1)
 
