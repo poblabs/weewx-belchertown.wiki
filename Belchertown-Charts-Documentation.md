@@ -13,6 +13,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Key Files](#key-files)
 - [File Structure](#file-structure)
 - [Syntax within graphs.conf](#syntax-within-graphs.conf)
+- [Default Color Palette](#default-color-palette)
 - [Some useful configuration settings](#some-useful-configuration-settings)
     - [observation_type](#observation_type)
     - [aggregate_type](#aggregate_type)
@@ -111,6 +112,25 @@ Under each of the four **Chart group** *stanzas* is a series of lower level stan
 ![Infographic](https://github.com/poblabs/weewx-belchertown/blob/master/assets/graphs.conf.structure.png)
 
 The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors and revert any errors. If worse comes to worst, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
+
+## Default Color Palette 
+
+The Belchertown default color palette for the charts has been based on the need for light and dark themes. These colors show good contrast and visibility when the light or dark theme is enabled. Below you can see the reference table used when comparing the Belchertown Default to the Highcharts Default. For example, black cannot be used because it will not show up in dark mode. Colors have been moved up and substituted for a slight alternative that works better between the light and dark modes. 
+
+Series Number | Belchertown Default| Preview | [Highcharts Default](https://api.highcharts.com/highcharts/colors) | Preview
+--- | --- | --- | --- | ---
+#1 | Blue | ![](https://via.placeholder.com/28/7cb5ec/7cb5ec) | Blue | ![](https://via.placeholder.com/28/7cb5ec/7cb5ec)
+#2 | Green | ![](https://via.placeholder.com/28/b2df8a/b2df8a) | Black | ![](https://via.placeholder.com/28/434348/434348)
+#3 | Orange | ![](https://via.placeholder.com/28/f7a35c/f7a35c) | Green | ![](https://via.placeholder.com/28/90ed7d/90ed7d)
+#4 | Purple | ![](https://via.placeholder.com/28/8c6bb1/8c6bb1) | Orange | ![](https://via.placeholder.com/28/f7a35c/f7a35c)
+#5 | Pink | ![](https://via.placeholder.com/28/dd3497/dd3497) | Purple | ![](https://via.placeholder.com/28/8085e9/8085e9)
+#6 | Yellow | ![](https://via.placeholder.com/28/e4d354/e4d354) | Pink | ![](https://via.placeholder.com/28/f15c80/f15c80)
+#7 | Dark Blue | ![](https://via.placeholder.com/28/268bd2/268bd2) | Yellow | ![](https://via.placeholder.com/28/e4d354/e4d354)
+#8 | Red-Orange| ![](https://via.placeholder.com/28/f45b5b/f45b5b) | Teal Green | ![](https://via.placeholder.com/28/2b908f/2b908f)
+#9 | Dark Purple | ![](https://via.placeholder.com/28/6a3d9a/6a3d9a) | Red | ![](https://via.placeholder.com/28/f45b5b/f45b5b)
+#10 | Dark Green | ![](https://via.placeholder.com/28/33a02c/33a02c) | Sky Blue | ![](https://via.placeholder.com/28/91e8e1/91e8e1)
+
+There have been multiple sources used to create this hybrid color palette and [this list](https://nagix.github.io/chartjs-plugin-colorschemes/colorchart.html) has been a great help. 
 
 ## Some useful configuration settings
 
