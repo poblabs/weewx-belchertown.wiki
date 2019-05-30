@@ -1,55 +1,58 @@
-# Belchertown Charts #
-## Introduction ##
+# Belchertown Charts 
+
+## Introduction
 A new methodology for defining and displaying charts has been implemented starting with Version 1.0 of the Belchertown WeeWX skin. This capability provides significantly increased flexibility in decided what graphs to display and to customized them. To achieve this flexibility and still allow settings to be retained across version upgrades, a new file is being used to define the graphs displayed on the web pages output by the Belchertown skin.
 
 This file, **graphs.conf**, is located in the **skins/Belchertown** directory and can be modified to define the graphs and charts displayed on the **main** web page as well as the *Today*, *Week*, *Month* and *Year* **"Graphs"** pages.
 
 Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.conf** does not exist, a default set of graphs will be displayed. Editing **graphs.conf**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
-  * [Introduction](#introduction)
-  * [Quick Start](#quick-start)
-  * [Capabilities](#capabilities)
-  * [Key Files](#key-files)
-  * [File Structure](#file-structure)
-  * [Syntax within graphs.conf](#syntax-within-graphs.conf)
-  * [Some useful configuration settings](#some-useful-configuration-settings)
-    + [observation_type](#observation-type)
-    + [aggregate_type](#aggregate-type)
-    + [type](#type)
-    + [yAxis](#yaxis)
-    + [yaxis_min and yaxis_max](#yaxis-min-and-yaxis-max)
-    + [yaxis_softmin and yaxis_softmax](#yaxis-softmin-and-yaxis-softmax)
-    + [gapSize](#gapsize)
-    + [connectNulls](#connectnulls)
-    + [zIndex](#zindex)
-    + [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
-  * [Example plot definitions](#example-plot-definitions)
-    + [Tooltip date time formatting](#tooltip-date-time-formatting)
-    + [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
-    + [Example Chart Types](#example-chart-types)
-      - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter--area--and-line-plots)
-      - [Wind Rose](#wind-rose)
-      - [UV and Solar Radiation](#uv-and-solar-radiation)
-      - [Stacked Column Graph](#stacked-column-graph)
-      - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
-    + [Time Scales for Charts](#time-scales-for-charts)
-      - [To graph days ago](#to-graph-days-ago)
-      - [To graph weeks ago](#to-graph-weeks-ago)
-      - [To graph months ago](#to-graph-months-ago)
-      - [To graph years ago](#to-graph-years-ago)
-      - [To graph a specific day](#to-graph-a-specific-day)
-      - [To graph a specific month](#to-graph-a-specific-month)
-      - [To graph a specific year](#to-graph-a-specific-year)
-      - [To graph all times in your database](#to-graph-all-times-in-your-database)
-    + [yAxis Labels](#yaxis-labels)
-      - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
-      - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
-      - [Multiple yAxis Labels defined but not for the last observation](#multiple-yaxis-labels-defined-but-not-for-the-last-observation)
-      - [Multiple yAxis Labels defined for all observations](#multiple-yaxis-labels-defined-for-all-observations)
-      - [Removing a yAxis label](#removing-a-yaxis-label)
-      - [An unknown observation and it's label](#an-unknown-observation-and-it-s-label)
-  * [Tips](#tips)
-  * [What to do if you need help](#what-to-do-if-you-need-help)
+- [Introduction](#introduction)
+- [Quick Start](#quick-start)
+- [Capabilities](#capabilities)
+- [Key Files](#key-files)
+- [File Structure](#file-structure)
+- [Syntax within graphs.conf](#syntax-within-graphsconf)
+- [Some useful configuration settings](#some-useful-configuration-settings)
+    - [observation_type](#observation_type)
+    - [aggregate_type](#aggregate_type)
+    - [type](#type)
+    - [yAxis](#yaxis)
+    - [yaxis_min and yaxis_max](#yaxis_min-and-yaxis_max)
+    - [yaxis_softmin and yaxis_softmax](#yaxis_softmin-and-yaxis_softmax)
+    - [yaxis_tickinterval](#yaxis_tickinterval)
+    - [gapSize](#gapsize)
+    - [connectNulls](#connectnulls)
+    - [zIndex](#zindex)
+    - [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
+- [Example plot definitions](#example-plot-definitions)
+    - [Tooltip date time formatting](#tooltip-date-time-formatting)
+    - [Decimal point, thousands grouping and the number of digits after the decimal point - string formatting](#decimal-point-thousands-grouping-and-the-number-of-digits-after-the-decimal-point---string-formatting)
+    - [Example Chart Types](#example-chart-types)
+        - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter-area-and-line-plots)
+        - [Wind Rose](#wind-rose)
+        - [UV and Solar Radiation](#uv-and-solar-radiation)
+        - [Stacked Column Graph](#stacked-column-graph)
+        - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
+    - [Time Scales for Charts](#time-scales-for-charts)
+        - [To graph days ago](#to-graph-days-ago)
+        - [To graph weeks ago](#to-graph-weeks-ago)
+        - [To graph months ago](#to-graph-months-ago)
+        - [To graph years ago](#to-graph-years-ago)
+        - [To graph a specific day](#to-graph-a-specific-day)
+        - [To graph a specific month](#to-graph-a-specific-month)
+        - [To graph a specific year](#to-graph-a-specific-year)
+        - [To graph all times in your database](#to-graph-all-times-in-your-database)
+    - [yAxis Labels](#yaxis-labels)
+        - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
+        - [yAxis Label Override at the top of the observation group](#yaxis-label-override-at-the-top-of-the-observation-group)
+        - [Multiple yAxis Labels defined but not for the last observation](#multiple-yaxis-labels-defined-but-not-for-the-last-observation)
+        - [Multiple yAxis Labels defined for all observations](#multiple-yaxis-labels-defined-for-all-observations)
+        - [Removing a yAxis label](#removing-a-yaxis-label)
+        - [An unknown observation and it's label](#an-unknown-observation-and-its-label)
+- [Tips](#tips)
+- [What to do if you need help](#what-to-do-if-you-need-help)
+
 
 ## Quick Start
 
@@ -154,12 +157,18 @@ yaxis_max = 100
 This allows you to define a min and max for the yAxis values. These can be used together or independent of each other. 
 
 ### yaxis_softmin and yaxis_softmax
+* Example Config:
 ```
 yaxis_softmin = 50
 yaxis_softmax = 70
 ```
 
 Just like with the `yaxis_min` and `yaxis_max` this allows you to define the min and max on the yAxis, however (taken right from the Highcharts documentation): if the series data minimum is greater than this, the axis will stay at this minimum, but if the series data minimum is lower, the axis will flex to show all data.
+
+### yaxis_tickinterval
+* Example Config: `yaxis_tickinterval = 0.1`
+
+The tick interval is the interval of the numbers on the y axis. For example with a tick interval of 0.01, the y axis numbers would show 29.92, 29.91, 29.00 - intervals of 0.01. A tick interval of 5 would show the y axis of 0, 5, 10, 15, etc.
 
 ### gapSize
 * Example config: `gapSize = 3600000`
