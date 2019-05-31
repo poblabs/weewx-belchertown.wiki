@@ -17,6 +17,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Some useful configuration settings](#some-useful-configuration-settings)
     - [observation_type](#observation_type)
     - [aggregate_type](#aggregate_type)
+    - [numberFormat](#numberformat)
     - [type](#type)
     - [yAxis](#yaxis)
     - [yaxis_min and yaxis_max](#yaxis_min-and-yaxis_max)
@@ -152,6 +153,50 @@ You do not need to specify this configuration item frequently since it is automa
 * Example config: `aggregate_type = max`
 
 This defines the aggregate of the chart values. Valid options are `None`, `avg`, `sum`, `min`, `max`
+
+### numberFormat
+Example config: 
+```
+            [[[[numberFormat]]]]
+                decimals = 5
+                decimalPoint = "."
+                thousandsSep = ","
+```
+If you want to override the chart's number formatting this is where you can do it. For example if your locale uses spaces for the thousands separated (example: `1 007,3`) and you want this to show as `1007,3` you can use the numberFormat option and specify the `thousandsSep = ""`. The same idea applies to the number of digits after the decimal point, the decimal point itself and the thousands separator. 
+
+Here's some examples:
+
+Here you can see I'm defining 5 decimals, using `.` as the decimal point and `,` as the thousands separator. The tooltip hover, and the y axis labels are updated.
+
+```
+[day]
+...graph group options...
+    [[chart4]]
+        title = Barometer
+        [[[barometer]]]
+            color = "#BECC00"
+            [[[[numberFormat]]]]
+                decimals = 5
+                decimalPoint = "."
+                thousandsSep = ","
+```
+![](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
+
+In this example, I am letting weewx.conf define how many decimals (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character).
+
+```
+[day]
+...graph group options...
+    [[chart4]]
+        title = Barometer
+        [[[barometer]]]
+            color = "#BECC00"
+            [[[[numberFormat]]]]
+                decimalPoint = ","
+                thousandsSep = ""
+```
+![image](https://user-images.githubusercontent.com/3484775/58714518-e14e9c00-8392-11e9-9b1c-6623e83392e8.png)
+
 
 ### type
 * Example config: `type = spline`
