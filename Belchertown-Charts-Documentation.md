@@ -182,7 +182,7 @@ Here you can see I'm defining 5 decimals, using `.` as the decimal point and `,`
 ```
 ![](https://user-images.githubusercontent.com/3484775/57779035-5794a280-76f3-11e9-9de9-e98ee3e62ba0.png)
 
-In this example, I am letting weewx.conf define how many decimals (since decimals is not explicitly defined here), and will have the `,` for the decimal point and nothing for the thousands separator (nothing means no space and no character).
+In this example, I am letting weewx.conf define how many decimals (since decimals is not explicitly defined here), and will have the `.` for the decimal point which is non-standard for the German locale (they use `,`) and nothing for the thousands separator (nothing means no space and no character).
 
 ```
 [day]
@@ -192,10 +192,10 @@ In this example, I am letting weewx.conf define how many decimals (since decimal
         [[[barometer]]]
             color = "#BECC00"
             [[[[numberFormat]]]]
-                decimalPoint = ","
+                decimalPoint = "."
                 thousandsSep = ""
 ```
-![image](https://user-images.githubusercontent.com/3484775/58714518-e14e9c00-8392-11e9-9b1c-6623e83392e8.png)
+![image](https://user-images.githubusercontent.com/3484775/58714719-50c48b80-8393-11e9-9579-d9b5a382dbe5.png)
 
 
 ### type
