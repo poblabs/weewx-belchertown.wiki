@@ -26,6 +26,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [gapSize](#gapsize)
     - [connectNulls](#connectnulls)
     - [zIndex](#zindex)
+    - [tooltip_date_format](#tooltip_date_format)
     - [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
 - [Example plot definitions](#example-plot-definitions)
     - [Tooltip date time formatting](#tooltip-date-time-formatting)
@@ -278,6 +279,16 @@ In addition to `gapSize`, if your sensor **purposefully** does not send data at 
 * Example config: `zIndex = 1`
 
 The zIndex allows you to bring chart points to the front or back of other points. 
+
+###     tooltip_date_format
+* Example config: `tooltip_date_format = "dddd LL"`
+
+The charts all have a tooltip - which is the hovering box of chart value information. There's defaults for the date and time formatting - mostly it's automatic based on your locale. If you find that you want to change the tooltip date time format, then the ` tooltip_date_forma`t allows you to do that. The tooltips use moment.js for its formatting. You will need to [refer to their documentation on the strings to use to format](https://momentjs.com/docs/#/parsing/string-format/) the text. 
+
+In the example above, `dddd LL` would return Friday May 31 2019 if your locale was United States English. That's because `LL` is a special locale aware format. 
+
+If you used `tooltip_date_format = "MM-DD-YY"` you would get a date format similar to `05-31-19`. Plenty of more information is in the moment.js String + Format documentation. 
+
 
 ### Almost every Highcharts Series options are accepted!
 If you find an option that isn't documented here, but is on the [Highcharts documentation for Series data configurations](https://api.highcharts.com/highcharts/series), it'll most likely be accepted to work. For example, if you want to change the line width on hover, you can do this below. 
