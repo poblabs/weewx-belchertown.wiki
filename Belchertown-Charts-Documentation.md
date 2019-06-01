@@ -31,6 +31,8 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [aggregate_type](#aggregate_type-1)
     - [numberFormat](#numberformat)
     - [type](#type)
+    - [xaxis_groupby](#xaxis_groupby)
+    - [xaxis_categories](#xaxis_categories)
     - [yAxis](#yaxis)
     - [yAxisLabel](#yaxislabel)
     - [yAxisLabel_unit](#yaxislabel_unit)
@@ -291,6 +293,22 @@ In this example, I am letting weewx.conf define how many decimals (since decimal
 * Example config: `type = spline`
 
 This is the Highcharts chart type. Some valid ones are `line`, `spline`, `columns`, `area`, `scatter`. There's more which may work (like `bar`) - check the Highcharts type documentation.
+
+### xaxis_groupby
+* Example config: `xaxis_groupby = year`
+
+If you wish to group database values by a month or by a year you would want to use the `xaxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xaxis_categories`
+
+### xaxis_categories
+* Example config: `xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
+
+Used with `xaxis_groupby`, this tells Highcharts the labels of the data to group by. For example, if you're using `xaxis_groupby = month` then you'll want to list the names of the month for the expected data output. 
+
+**You will need to give the right labels, and do not expect all output to start with January**. For example, if you start a new database in June, then you would use `xaxis_categories = 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`. **It is up to you to provide the right labels for the data you're expecting. **
+
+If you are using `xaxis_groupby = year` then you don't need to use categories since the database provides the year in it's output. 
+
+***If you are not sure what categories to use**, then remove `xaxis_categories` all together, wait for the charts to regenerate, then you'll have the month digits, or the year digits as the group categories on the chart. You can then use that information to provide accurate `xaxis_categories`
 
 ### yAxis
 * Example Config: `yAxis = 1`
