@@ -12,7 +12,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Capabilities](#capabilities)
 - [Key Files](#key-files)
 - [File Structure](#file-structure)
-- [Syntax within graphs.conf](#syntax-within-graphs.conf)
+- [Syntax within graphs.conf](#syntax-within-graphsconf)
 - [Default Color Palette](#default-color-palette)
 - [Some useful configuration settings](#some-useful-configuration-settings)
     - [observation_type](#observation_type)
@@ -36,6 +36,9 @@ Although specifying and defining the graphs and charts displayed can seem comple
         - [UV and Solar Radiation](#uv-and-solar-radiation)
         - [Stacked Column Graph](#stacked-column-graph)
         - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
+        - [Average Climate Values Chart](#average-climate-values-chart)
+        - [Grouping rain totals](#grouping-rain-totals)
+        - [Your chart!](#your-chart)
     - [Time Scales for Charts](#time-scales-for-charts)
         - [To graph days ago](#to-graph-days-ago)
         - [To graph weeks ago](#to-graph-weeks-ago)
@@ -485,6 +488,139 @@ If you want to show a bar chart that has values on both sides of the 0 xAxis, yo
         color = '#90ed7d'
 ```
 ![image](https://user-images.githubusercontent.com/8311761/57806758-0699a400-771d-11e9-88c8-640788e4966e.png)
+
+#### Average Climate Values Chart
+One of the requested charts to have support for was the Average Climate Values chart. This chart utilizes the x axis grouping to aggregate the data and show it as a total for the group. Here's the config for a 2018 chart grouped by month, and the output. 
+
+In this example you can also see how to enable markers using the series option `[[[[marker]]]]` so that they show up on the line graph. 
+
+```
+[2018climate]
+    title = "Average Climatological Values for 2018"
+    show_button = true
+    button_text = 2018 Climate
+    type = spline
+    time_length = year_specific
+    year_specific = 2018
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+    gapsize = 86400000
+    xaxis_groupby = month
+    xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+
+    [[chart1]]
+        title = "Average Climatological Values for 2018"
+        [[[outTemp]]]
+            zIndex = 2
+            name = Max Temperature
+            color = "#fc0404"
+            [[[[marker]]]]
+                enabled = true
+                radius = 4
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            zIndex = 2
+            color = "#173c6a"
+            [[[[marker]]]]
+                enabled = true
+                radius = 4
+        [[[rainTotal]]]
+            name = Rain Total
+            type = column
+            yAxis = 1
+            zIndex = 0
+            color = "#438bd6"
+```
+![image](https://user-images.githubusercontent.com/3484775/58741085-914bf580-83e3-11e9-90d0-69dbda9e4fce.png)
+
+If you want Average Climatological Values for the current year use this config. **Note** See how I am able to combine the day timescale inside the `[day]` group, but override that with the chart options itself under the `[[avgclimatethisyear]]`? This is how you can mix and match charts and their timespans!
+
+```
+[day]
+    # Chart Timespan Defaults
+    title = Today since Midnight
+    show_button = true
+    button_text = Today
+    time_length = today
+    gapsize = 300000
+    
+    [[avgclimatethisyear]]
+        title = "Average Climatological Values for This Year"
+        type = spline
+        time_length = year
+        aggregate_type = max
+        aggregate_interval = 86400 # 1 day
+        gapsize = 86400000
+        xaxis_groupby = month
+        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        [[[outTemp]]]
+            zIndex = 2
+            name = Max Temperature
+            color = red
+        [[[outTemp_min]]]
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            zIndex = 2
+        [[[rainTotal]]]
+            name = Rain Total
+            type = column
+            yAxis = 1
+            zIndex = 0
+            color = "#268bd2"
+```
+![image](https://user-images.githubusercontent.com/3484775/58741127-d53efa80-83e3-11e9-8891-2337b17fc23f.png)
+
+#### Grouping rain totals
+To use the same x axis grouping but this time to get all rain data from your database for all time, you can use a config like this. 
+
+The first chart in this group will show all rain totals from your database for all times grouped by month. This is a good way to find out which month is your rainiest month. 
+
+The second chart will give you the rain totals for all years in your database. 
+
+The third chart shows you all the rain for 2018 grouped by month. This way you can chart and find which month was the rainiest month. 
+
+```
+[raintotals]
+    title = Rain Totals by Month
+    show_button = true
+    button_text = Rain Totals
+    type = column
+    time_length = all
+    aggregate_type = max
+    aggregate_interval = 86400 # 1 day
+
+    [[rainmonthtotals]]
+        title = Historical Rain Totals By Month
+        subtitle = Rain Totals for All Months for All Time
+        xaxis_groupby = month
+        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        [[[rainTotal]]]
+            name = Rain Total
+
+    [[rainyeartotals]]
+        title = Historical Rain Totals By Year
+        xaxis_groupby = year
+        [[[rainTotal]]]
+            name = Rain Total
+
+    [[rain2018totals]]
+        title = Rain Totals for 2018
+        xaxis_groupby = month
+        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        time_length = year_specific
+        year_specific = 2018
+        [[[rainTotal]]]
+            name = Rain Total
+
+```
+
+![image](https://user-images.githubusercontent.com/3484775/58741235-b2f9ac80-83e4-11e9-8855-164df32531c5.png)
+
+#### Your chart!
+Have you made a pretty sweet chart that should be featured here? Let me know! 
 
 ### Time Scales for Charts
 #### To graph days ago
