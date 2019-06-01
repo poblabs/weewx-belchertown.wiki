@@ -14,12 +14,26 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [File Structure](#file-structure)
 - [Syntax within graphs.conf](#syntax-within-graphsconf)
 - [Default Color Palette](#default-color-palette)
-- [Some useful configuration settings](#some-useful-configuration-settings)
-    - [observation_type](#observation_type)
+- [The rainTotal observation](#the-raintotal-observation)
+- [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
+    - [title](#title)
+    - [time_length](#time_length)
+    - [time_ago](#time_ago)
+    - [day_specific](#day_specific)
+    - [month_specific](#month_specific)
+    - [year_specific](#year_specific)
+    - [show_button](#show_button)
+    - [button_text](#button_text)
     - [aggregate_type](#aggregate_type)
+    - [color](#color)
+    - [name](#name)
+    - [observation_type](#observation_type)
+    - [aggregate_type](#aggregate_type-1)
     - [numberFormat](#numberformat)
     - [type](#type)
     - [yAxis](#yaxis)
+    - [yAxisLabel](#yaxislabel)
+    - [yAxisLabel_unit](#yaxislabel_unit)
     - [yaxis_min and yaxis_max](#yaxis_min-and-yaxis_max)
     - [yaxis_softmin and yaxis_softmax](#yaxis_softmin-and-yaxis_softmax)
     - [yaxis_tickinterval](#yaxis_tickinterval)
@@ -137,7 +151,78 @@ Series Number | Belchertown Default| Preview | [Highcharts Default](https://api.
 
 There have been multiple sources used to create this hybrid color palette and [this list](https://nagix.github.io/chartjs-plugin-colorschemes/colorchart.html) has been a great help. 
 
-## Some useful configuration settings
+## The rainTotal observation
+
+The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
+
+## Detailed Configuration Settings Overview
+
+### title
+
+The title value directly beneath the graph group name (like [day] or [week]) will be the title of the graph group on the graphs page. This will also be useful for the All Graphs page so you can give each section their own individual title.
+
+### time_length
+
+This is the time length the chart will show. There are two ways to define this.
+1. Use a keyword to define the calendar day, week, month or year.
+    * **(Default)** today = calendar day starting at midnight today.
+    * week = calendar week starting at midnight. Week start day is defined in weewx.conf Station details.
+     * month = calendar month starting on the 1st day of the month.
+     * **(Default)** year = calendar year start on 1st day of the year.
+     * day_ago = calendar day starting at midnight the day before, or midnight on the day from time_ago.
+     * week_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in weewx.conf Station details.
+     * month_ago = calendar month starting on the 1st day of last month, or the month ago from time_ago.
+     * year_ago = calendar year starting on 1st day of last year, or the year ago from time_ago.
+     * day_specific = a specific day which you want to chart. Must be used in combination with options: day_specific, month_specific and year_specific
+     * month_specific  = a specific month which you want to chart. Must be used in combination with options: month_specific and year_specific
+     * year_specific = a specific year which you want to chart. Must be used in combination with option: year_specific
+     * all = all time within the database
+2. Use seconds to graph a rolling time period. Some examples are:
+	* 90000 = Use this for day. This will graph the last 25 hours as a rolling time period.
+	* **(Default)** 604800 = Use this for week. This will graph the last 7 days as a rolling time period.
+	* **(Default)** 2592000 = Use this for month. This will graph the last 30 days as a rolling time period.
+	* 31536000 = Use this for year. This will graph the last 365 days as a rolling time period.
+
+* **NOTE**: If you do not specify a time_length, the global default will be used and that is set for 90000 seconds (25 hours)
+
+### time_ago
+
+If your time_length is one of the `_ago` options, you can specify how far back in history you want to go with time_ago. For example if you set "year_ago" for time_length, then you can use "time_ago = 2" to get a graph for 2 years ago. Same for day, week and month. 
+
+### day_specific
+
+This is the integer of the day of the month you want to chart for. Must be used with "time_length = day_specific".
+
+### month_specific
+
+This is the integer of the month you want to chart for. Must be used with "time_length = month_specific". Also used in "day_specific".
+
+### year_specific
+
+This is the year which you want to chart for. Must be used with "time_length = year_specific". Setting "year_specific = 2016" will create charts for 2016. Also used with "day_specific" and "month_specific". 
+
+### show_button
+* Example config: `show_button = true`
+
+Values are "true" or "false". This will show or hide the graph button on the Graphs page.
+
+### button_text
+* Example config: `button_text = Today`
+
+This is the text of the button on the Graphs page. If no text is specified, the graph group name will be used. 
+
+### aggregate_type 
+
+This defines the aggregate of the chart values. Valid options are `None`, `avg`, `sum`, `min`, `max`
+
+### color
+
+The colors listed in the Global Chart Defaults are the default color palette. This palette works with both light and dark mode, and they are applied in the order they are listed to the charts. To override a specific observation plot with it's own unique color you can set the color option under the observation type. Colors can be specified using the hex notation in quotes, like `color = "#000000"` for black. Colors can also be generic as specified in their English name, such as `color = "green"`
+
+### name
+
+If you specify a name for the observation, then we will use that. If you do not specify a name, one will be automatically used.
+
 
 ### observation_type
 You do not need to specify this configuration item frequently since it is automatically pulled from the chart's "observation to be plotted" section in the above infographic. However, if you want to show the same observation twice on the same chart, then you need to use this. For example, to show outTemp twice - once for min, and once for max, then you would define it similar to the below. Since you cannot have duplicate names within the `[bracket]` you have to give the observation a unique name, but you define the observation with `observation_type`
@@ -217,6 +302,13 @@ PLEASE NOTE: For best results, define your yAxis = 1 in the first observation fo
 * yAxis = 0 (default): observation will show on the left side of the chart.
 * yAxis = 1: observation will show on the right side of the chart. 
 
+### yAxisLabel
+
+By setting this will give the yAxis label a full custom override from the built-in default. 
+
+### yAxisLabel_unit
+You can specify a custom unit label for the yAxis label. For example, a value of yAxisLabel_unit = "W/m2" will put the "W/m2" inside the yAxis label's parenthesis. 
+
 ### yaxis_min and yaxis_max
 * Example config: 
 ```
@@ -280,7 +372,7 @@ In addition to `gapSize`, if your sensor **purposefully** does not send data at 
 
 The zIndex allows you to bring chart points to the front or back of other points. 
 
-###     tooltip_date_format
+### tooltip_date_format
 * Example config: `tooltip_date_format = "dddd LL"`
 
 The charts all have a tooltip - which is the hovering box of chart value information. There's defaults for the date and time formatting - mostly it's automatic based on your locale. If you find that you want to change the tooltip date time format, then the ` tooltip_date_forma`t allows you to do that. The tooltips use moment.js for its formatting. You will need to [refer to their documentation on the strings to use to format](https://momentjs.com/docs/#/parsing/string-format/) the text. 
@@ -288,7 +380,6 @@ The charts all have a tooltip - which is the hovering box of chart value informa
 In the example above, `dddd LL` would return Friday May 31 2019 if your locale was United States English. That's because `LL` is a special locale aware format. 
 
 If you used `tooltip_date_format = "MM-DD-YY"` you would get a date format similar to `05-31-19`. Plenty of more information is in the moment.js String + Format documentation. 
-
 
 ### Almost every Highcharts Series options are accepted!
 If you find an option that isn't documented here, but is on the [Highcharts documentation for Series data configurations](https://api.highcharts.com/highcharts/series), it'll most likely be accepted to work. For example, if you want to change the line width on hover, you can do this below. 
@@ -304,7 +395,7 @@ If you find an option that isn't documented here, but is on the [Highcharts docu
 
 I encourage you to make as many unique charts as you can then share them with the community!
 
-## Example plot definitions
+# Example plot definitions
 
 ### Tooltip date time formatting
 Highcharts uses moment.js' string format to convert the time into a display format you like. The formats you can use are at https://momentjs.com/docs/#/parsing/string-format/. 
