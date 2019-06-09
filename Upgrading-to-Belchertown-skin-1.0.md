@@ -19,7 +19,7 @@
 3. Manually check your `weewx/skins` folder for the `Belchertown` and `Highcharts_Belchertown` folders. **Delete** any or both folder if they still exist.
 4. Then go to your `bin/user` folder and **delete** `belchertown.py` and **delete** `belchertown_highchartsSearchX.py` if they exist.
 5. Then edit your weewx.conf and look for the `[StdReport]` section. Within that section remove `[[Belchertown]]` and remove `[[Highcharts_Belchertown]]` skin sections. Save your `[[Belchertown]]` Extras so you can put them back after you install 1.0.
-6. Download the Belchertown 1.0 zip file from here https://github.com/poblabs/weewx-belchertown/releases/download/weewx-belchertown-1.0/weewx-belchertown-release-1.0.tar.gz and run `wee_extension --install weewx-belchertown-release-1.0.tar.gz`
+6. Download the Belchertown 1.0 zip file from https://github.com/poblabs/weewx-belchertown/releases and run `wee_extension --install weewx-belchertown-release-1.0.tar.gz`
 7. Reconfigure your `[[Belchertown]]` Extras in weewx.conf, making sure `belchertown_root_url` is not missing.
 8. Restart weewx and wait for an archive interval for the site to be generated.
 
@@ -49,7 +49,7 @@ Désinstallez toutes les anciennes versions et faites une nouvelle installation 
     
 5.  Puis éditez le fichier weewx.conf et cherchez la section `[StdReport]`. Dans cette section, supprimez les sections `[[Belchertown]]` et `[[Highcharts_Belchertown]]`. Sauvegardez toutefois `[[Belchertown]] [[[Extras]]]` afin de pouvoir restaurer ces données après l'installation de la version 1.0.
     
-6.  Téléchargez le fichier [Belchertown 1.0 zip file](https://github.com/poblabs/weewx-belchertown/releases/download/weewx-belchertown-1.0/weewx-belchertown-release-1.0.tar.gz) et lancez `wee_extension --install weewx-belchertown-release-1.0.tar.gz`
+6.  Téléchargez le fichier [Belchertown 1.0](https://github.com/poblabs/weewx-belchertown/releases) et lancez `wee_extension --install weewx-belchertown-release-1.0.tar.gz`
     
 7.  Reconfigurez la section `[[Belchertown]] [[[Extras]]]` du fichier weewx.conf, et vérifiez à minima que `belchertown_root_url` soit bien présent.
     
@@ -78,7 +78,7 @@ Desinstala cualquier versión anterior e realiza una instalación nueva con esta
 3. Comprueba manualmente el directorio `weewx/skins` para comprobar que no existen los directorios `Belchertown` y `Highcharts_Belchertown`. Si existen elimínalos.
 4. En el directorio `bin/user` elimina `belchertown.py` y `belchertown_highchartsSearchX.py` si existen.
 5. Ahora edita weewx.conf y busca la sección `[StdReport]`. Elimina las secciones `[[Belchertown]]` y `[[Highcharts_Belchertown]]`. Guarda tu sección Extras `[[Belchertown]]` para poner después de la instalación de la versión 1.0.
-6. Descarga [Belchertown 1.0 y ejecuta](https://github.com/poblabs/weewx-belchertown/releases/download/weewx-belchertown-1.0/weewx-belchertown-release-1.0.tar.gz) `wee_extension --install weewx-belchertown-release-1.0.tar.gz`.
+6. Descarga [Belchertown 1.0 y ejecuta](https://github.com/poblabs/weewx-belchertown/releases) `wee_extension --install weewx-belchertown-release-1.0.tar.gz`.
 7. Reconfigura tu `[[Belchertown]]` Extras en weewx.conf, asegúrate de que no falta la variable `belchertown_root_url`.
 8. Reinicia el servicio weewx y espera que se genere el informe.
 Gráficas
