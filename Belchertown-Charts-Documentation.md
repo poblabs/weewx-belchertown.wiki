@@ -160,7 +160,7 @@ The built in "rain" observation is really "bucket tips". The chart will show whe
 
 ## The weatherRadial observation
 
-Another observation which is unique to the Belchertown skin is the weather radial. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather radial will show you a `columnrange` of the `outTemp` min and max for the timespan selected. It then colors the column based on the average outTemp. 
+As of 1.1, another observation which is unique to the Belchertown skin is the weather radial. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather radial will show you a `columnrange` of the `outTemp` min and max for the timespan selected. It then colors the column based on the average outTemp. 
 
 For detailed configuration please refer to the documentation sections below, but here is a brief overview. To add a weather radial which shows outTemp ranges for the current year, just use the configuration below.
 
