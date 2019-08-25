@@ -15,6 +15,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Syntax within graphs.conf](#syntax-within-graphsconf)
 - [Default Color Palette](#default-color-palette)
 - [The rainTotal observation](#the-raintotal-observation)
+- [The weatherRadial observation](#the-weatherradial-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
     - [title](#title)
     - [time_length](#time_length)
@@ -156,6 +157,44 @@ There have been multiple sources used to create this hybrid color palette and [t
 ## The rainTotal observation
 
 The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
+
+## The weatherRadial observation
+
+Another observation which is unique to the Belchertown skin is the weather radial. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather radial will show you a `columnrange` of the `outTemp` min and max for the timespan selected. It then colors the column based on the average outTemp. 
+
+For detailed configuration please refer to the documentation sections below, but here is a brief overview. To add a weather radial which shows outTemp ranges for the current year, just use the configuration below.
+
+```
+[weatherRadialGraphGroup]
+    title = Temperature Range Radial
+    show_button = true
+    button_text = Weather Radial
+    time_length = year
+
+    [[radialChartName]]
+        title = This Year
+        css_class = "weatherRadial"
+        [[[weatherRadial]]]
+```
+![image](https://user-images.githubusercontent.com/3484775/63654634-f5fcbf00-c74a-11e9-9ab4-2fb6678aa016.png)
+
+If you want to have a weather radial for another year or time, just change the `time_length` option. For example, here's the output for my temperature from 2018:
+
+```
+[weatherRadialGraphGroup]
+    title = Temperature Range Radial
+    show_button = true
+    button_text = Weather Radial
+    time_length = year_specific
+    year_specific = 2018
+
+    [[radialChartName]]
+        title = 2018
+        css_class = "weatherRadial"
+        [[[weatherRadial]]]
+```
+
+![image](https://user-images.githubusercontent.com/3484775/63654664-5429a200-c74b-11e9-91fa-e3edd15c217a.png)
 
 ## Detailed Configuration Settings Overview
 
