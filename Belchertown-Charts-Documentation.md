@@ -15,7 +15,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [Syntax within graphs.conf](#syntax-within-graphsconf)
 - [Default Color Palette](#default-color-palette)
 - [The rainTotal observation](#the-raintotal-observation)
-- [The weatherRadial observation](#the-weatherradial-observation)
+- [The weatherRange observation](#the-weatherrange-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
     - [title](#title)
     - [time_length](#time_length)
@@ -31,6 +31,9 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [observation_type](#observation_type)
     - [aggregate_type](#aggregate_type-1)
     - [numberFormat](#numberformat)
+    - [polar](#polar)
+    - [width](#width)
+    - [height](#height)
     - [type](#type)
     - [xaxis_groupby](#xaxis_groupby)
     - [xaxis_categories](#xaxis_categories)
@@ -158,11 +161,15 @@ There have been multiple sources used to create this hybrid color palette and [t
 
 The built in "rain" observation is really "bucket tips". The chart will show when the bucket tipped and that's it. Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
 
-## The weatherRadial observation
+## The weatherRange observation
 
-As of 1.1, another observation which is unique to the Belchertown skin is the weather radial. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather radial will show you a `columnrange` of the `outTemp` min and max for the timespan selected. It then colors the column based on the average outTemp. 
+As of 1.1, another observation which is unique to the Belchertown skin is the weatherRange. [Inspired by this post](https://www.highcharts.com/blog/tutorials/209-the-art-of-the-chart-weather-radials/), the weather range will show you a `columnrange` of the observation's min and max for the timespan selected. If you're using `outTemp` as your range observation, the columns will be colored based on the average outTemp. 
 
-For detailed configuration please refer to the documentation sections below, but here is a brief overview. To add a weather radial which shows outTemp ranges for the current year, just use the configuration below.
+**Why can't you just use `columnrange` as a [chart type](#type)?** Highcharts requires the column range output to be in a specific way. The y axis has to have a min and max within the series data. Standard Belchertown aggregation methods do not do this by default. So I created `weatherRange` as a way to aggregate the min/max of the observation you want to chart. This allows you more control over which observations you want to see min and max for (or the range).
+
+As a result, this requires you to specify the observation to be charted by using the `range_type` option. This must match one of the archive schema observation names. 
+
+For detailed configuration please refer to the documentation sections below, but here is a brief overview. To add a weather range which shows `outTemp` ranges for the current year, just use the configuration below.
 
 ```
 [weatherRadialGraphGroup]
@@ -174,9 +181,10 @@ For detailed configuration please refer to the documentation sections below, but
     [[radialChartName]]
         title = This Year
         css_class = "weatherRadial"
-        [[[weatherRadial]]]
+        [[[weatherRange]]]
+            range_type = outTemp
 ```
-![image](https://user-images.githubusercontent.com/3484775/63654634-f5fcbf00-c74a-11e9-9ab4-2fb6678aa016.png)
+![image](https://user-images.githubusercontent.com/3484775/64967931-54f7b480-d86f-11e9-9fd1-5e51b772ff34.png)
 
 If you want to have a weather radial for another year or time, just change the `time_length` option. For example, here's the output for my temperature from 2018:
 
@@ -191,10 +199,12 @@ If you want to have a weather radial for another year or time, just change the `
     [[radialChartName]]
         title = 2018
         css_class = "weatherRadial"
-        [[[weatherRadial]]]
+        [[[weatherRange]]]
+            range_type = outTemp
 ```
+![image](https://user-images.githubusercontent.com/3484775/64968100-98eab980-d86f-11e9-86e8-40937eda0f33.png)
 
-![image](https://user-images.githubusercontent.com/3484775/63654664-5429a200-c74b-11e9-91fa-e3edd15c217a.png)
+
 
 ## Detailed Configuration Settings Overview
 
@@ -327,6 +337,43 @@ In this example, I am letting weewx.conf define how many decimals (since decimal
 ```
 ![image](https://user-images.githubusercontent.com/3484775/58714719-50c48b80-8393-11e9-9579-d9b5a382dbe5.png)
 
+### polar
+* Example config: `polar = true`
+
+Certain chart types support polar, or radials. For example if you're creating a [weatherRange](#the-weatherrange-observation) chart and you want to show those in a radial fashion, just add `polar = true`.  Here's some example configs.
+
+```
+[weatherRadialGraphGroup]
+    title = Temperature Range Radial
+    show_button = true
+    button_text = Weather Radial
+    time_length = year
+
+    [[radialChartName]]
+        title = This Year
+        css_class = "weatherRadial"
+        [[[weatherRange]]]
+            range_type = outTemp
+            polar = true
+
+```
+
+![image](https://user-images.githubusercontent.com/3484775/63654634-f5fcbf00-c74a-11e9-9ab4-2fb6678aa016.png)
+
+### width
+* Example config: `width = 100%`
+* Example config: `width = 100px`
+
+This will override any Belchertown assumptions for chart width to your specified width. A note that 100% will fit the container that is holding the chart container, and not be 100% the width of the screen. 
+
+You can use percentage or pixels. 
+
+### height
+* Example config: `height = 60px`
+
+This will override any Belchertown assumptions for chart height to your specific height. A note that 100% will fit the container that is holding the chart, and not be 100% the height of the screen. 
+
+You can use percentage or pixels. 
 
 ### type
 * Example config: `type = spline`
