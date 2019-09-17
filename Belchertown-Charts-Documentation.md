@@ -29,6 +29,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [color](#color)
     - [name](#name)
     - [observation_type](#observation_type)
+    - [generate](#generate)
     - [aggregate_type](#aggregate_type-1)
     - [numberFormat](#numberformat)
     - [polar](#polar)
@@ -274,7 +275,6 @@ The colors listed in the Global Chart Defaults are the default color palette. Th
 
 If you specify a name for the observation, then we will use that. If you do not specify a name, one will be automatically used.
 
-
 ### observation_type
 You do not need to specify this configuration item frequently since it is automatically pulled from the chart's "observation to be plotted" section in the above infographic. However, if you want to show the same observation twice on the same chart, then you need to use this. For example, to show outTemp twice - once for min, and once for max, then you would define it similar to the below. Since you cannot have duplicate names within the `[bracket]` you have to give the observation a unique name, but you define the observation with `observation_type`
 
@@ -289,6 +289,48 @@ You do not need to specify this configuration item frequently since it is automa
             aggregate_type = min
             color = "#7cb5ec"
 ```
+
+### generate
+* Example config: `generate = daily`
+
+By using `generate = X`, you can delay the chart generation for that time period. Useful for charts that don't need to be updated every archive interval (e.g. 5 minutes). So for example your year chart could be delayed to be updated once a day. This can help save your system from bogging down on chart load. 
+
+If the charts JSON file doesn't exist, it will be created on first run. 
+
+The timestamp of the file is used as the trigger on when to generate a new chart. 
+
+**Why does Belchertown use the file timestamp?** Because weewx can be restarted, I can't use an in-memory variable or timer to do the time comparison. So we have to use something constant, like the file's timestamp. 
+
+Options are:
+
+* hourly
+* daily
+* weekly
+* monthly
+* yearly
+* or any other time in seconds
+
+Example full config which would only generate new chart data daily (24 hours) after the JSON file's timestamp:
+
+```
+[dayonly]
+    generate = daily
+    title = Generate only daily
+    show_button = true
+    button_text = Today Only
+    time_length = today
+    gapsize = 300000
+
+    [[chart1]]
+        title = Temperature
+        [[[outTemp]]]
+            zIndex = 1
+            name = Temperature
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+```
+
 ### aggregate_type 
 * Example config: `aggregate_type = max`
 
