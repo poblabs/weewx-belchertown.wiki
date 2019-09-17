@@ -293,7 +293,7 @@ You do not need to specify this configuration item frequently since it is automa
 ### generate
 * Example config: `generate = daily`
 
-By using `generate = X`, you can delay the chart generation for that time period. Useful for charts that don't need to be updated every archive interval (e.g. 5 minutes). So for example your year chart could be delayed to be updated once a day. This can help save your system from bogging down on chart load. 
+As of 1.1, By using `generate = X`, you can delay the chart generation for that time period. Useful for charts that don't need to be updated every archive interval (e.g. 5 minutes). So for example your year chart could be delayed to be updated once a day. This can help save your system from bogging down on chart load. 
 
 If the charts JSON file doesn't exist, it will be created on first run. 
 
