@@ -632,11 +632,11 @@ In this example below, I am letting weewx define how many decimals from weewx.co
     [[windplt]]
         # The combined Wind Chart works best in this configuration
         title = Wind Speed and Direction
-        yaxis_min = 0
+        xAxis_min = 0
         [[[windDir]]]
             zIndex = 2
             yAxis = 1
-            yaxis_max = 360
+            xAxis_max = 360
             lineWidth = 0
             # This plot is to be shown on the Graphs Week page. So here we override the timespan default aggregate type to one specific to this chart
             aggregate_type = avg
@@ -652,7 +652,7 @@ In this example below, I am letting weewx define how many decimals from weewx.co
 ```
 This plot definition has three observations on one graph. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`). 
 
-Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`yaxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
+Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`xAxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
@@ -687,8 +687,8 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
         y_label = "W/m2"
     [[[UV]]]
         yAxis = 1
-        yaxis_min = 0
-        yaxis_max = 14
+        xAxis_min = 0
+        xAxis_max = 14
         color = "#90ed7d"
         y_label = "UV"
         name = UV Index
