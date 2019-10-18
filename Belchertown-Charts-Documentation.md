@@ -36,14 +36,14 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [width](#width)
     - [height](#height)
     - [type](#type)
-    - [xaxis_groupby](#xaxis_groupby)
-    - [xaxis_categories](#xaxis_categories)
+    - [xAxis_groupby](#xaxis_groupby)
+    - [xAxis_categories](#xaxis_categories)
     - [yAxis](#yaxis)
-    - [yAxisLabel](#yaxislabel)
-    - [yAxisLabel_unit](#yaxislabel_unit)
-    - [yaxis_min and yaxis_max](#yaxis_min-and-yaxis_max)
-    - [yaxis_softmin and yaxis_softmax](#yaxis_softmin-and-yaxis_softmax)
-    - [yaxis_tickinterval](#yaxis_tickinterval)
+    - [yAxis_label](#yaxis_label)
+    - [yAxis_label_unit](#yaxis_label_unit)
+    - [yAxis_min and yAxis_max](#yaxis_min-and-yaxis_max)
+    - [yAxis_softmin and yAxis_softmax](#yaxis_softmin-and-yaxis_softmax)
+    - [yAxis_tickInterval](#yaxis_tickinterval)
     - [gapSize](#gapsize)
     - [connectNulls](#connectnulls)
     - [zIndex](#zindex)
@@ -422,17 +422,21 @@ You can use percentage or pixels.
 
 This is the Highcharts chart type. Some valid ones are `line`, `spline`, `columns`, `area`, `scatter`. There's more which may work (like `bar`) - check the Highcharts type documentation.
 
-### xaxis_groupby
-* Example config: `xaxis_groupby = year`
+### xAxis_groupby
+In version 1.0 and 1.0.1 this was `xaxis_groupby`
 
-If you wish to group database values by a month or by a year you would want to use the `xaxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xaxis_categories`
+* Example config: `xAxis_groupby= year`
 
-### xaxis_categories
-* Example config: `xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
+If you wish to group database values by a month or by a year you would want to use the `xAxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xAxis_categories`
 
-Used with `xaxis_groupby`, this tells Highcharts the labels of the data to group by. For example, if you're using `xaxis_groupby = month` then you'll want to list the names of the month for the expected data output. 
+### xAxis_categories
+In version 1.0 and 1.0.1 this was `xaxis_categories`
 
-**You will need to give the right labels, and do not expect all output to start with January**. For example, if you start a new database in June, then you would use `xaxis_categories = 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`. **It is up to you to provide the right labels for the data you're expecting. **
+* Example config: `xAxis_categories= 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
+
+Used with `xAxis_groupby`, this tells Highcharts the labels of the data to group by. For example, if you're using `xAxis_groupby = month` then you'll want to list the names of the month for the expected data output. 
+
+**You will need to give the right labels, and do not expect all output to start with January**. For example, if you start a new database in June, then you would use `xAxis_categories = 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`. **It is up to you to provide the right labels for the data you're expecting. **
 
 If you are using `xaxis_groupby = year` then you don't need to use categories since the database provides the year in it's output. 
 
@@ -448,53 +452,62 @@ PLEASE NOTE: For best results, define your yAxis = 1 in the first observation fo
 * yAxis = 0 (default): observation will show on the left side of the chart.
 * yAxis = 1: observation will show on the right side of the chart. 
 
-### yAxisLabel
+### yAxis_label
+In version 1.0 and 1.0.1 this was `yAxisLabel`
 
 By setting this will give the yAxis label a full custom override from the built-in default. 
 
-### yAxisLabel_unit
-You can specify a custom unit label for the yAxis label. For example, a value of yAxisLabel_unit = "W/m2" will put the "W/m2" inside the yAxis label's parenthesis. 
+### yAxis_label_unit
+In version 1.0 and 1.0.1 this was `yAxisLabel_unit`
 
-### yaxis_min and yaxis_max
+You can specify a custom unit label for the yAxis label. For example, a value of `yAxis_label_unit = "W/m2"` will put the "W/m2" inside the yAxis label's parenthesis. 
+
+### yAxis_min and yAxis_max
+In version 1.0 and 1.0.1 this was `yaxis_min` and `yaxis_max`
+
 * Example config: 
 ```
-yaxis_min = 0
-yaxis_max = 100
+yAxis_min = 0
+yAxis_max = 100
 ```
 This allows you to define a min and max for the yAxis values. These can be used together or independent of each other. 
 
-### yaxis_softmin and yaxis_softmax
+### yAxis_softMin and yAxis_softMax
+In version 1.0 and 1.0.1 this was `yaxis_softmin` and `yaxis_softmax`
+
 * Example Config:
 ```
-yaxis_softmin = 50
-yaxis_softmax = 70
+yAxis_softMin = 50
+yAxis_softMax = 70
 ```
 
-Just like with the `yaxis_min` and `yaxis_max` this allows you to define the min and max on the yAxis, however (taken right from the Highcharts documentation): if the series data minimum is greater than this, the axis will stay at this minimum, but if the series data minimum is lower, the axis will flex to show all data.
+Just like with the `yAxis_min` and `yAxis_max` this allows you to define the min and max on the yAxis, however (taken right from the Highcharts documentation): if the series data minimum is greater than this, the axis will stay at this minimum, but if the series data minimum is lower, the axis will flex to show all data.
 
-### yaxis_tickinterval
-* Example Config: `yaxis_tickinterval = 0.1`
+### yAxis_tickInterval
+In version 1.0 and 1.0.1 this was `yaxis_tickinterval`
+
+* Example Config: `yAxis_tickInterval = 0.1`
 
 The tick interval is the interval of the numbers on the y axis. For example with a tick interval of 0.01, the y axis numbers would show 29.92, 29.91, 29.00 - intervals of 0.01. A tick interval of 5 would show the y axis of 0, 5, 10, 15, etc.
 
-Here is an example of `tick_interval = 0.01`
+Here is an example of `yAxis_tickInterval = 0.01`
 
 ```
 [homepage]
     [[barometerchartname]]
         [[[barometer]]]
-            yaxis_tickinterval = 0.01
+            yAxis_tickInterval = 0.01
 ```
 
 ![tick interval 0.01](https://user-images.githubusercontent.com/3484775/58594944-147f1700-823d-11e9-94c6-5eaa49fea433.png)
 
-And here is an example of `tick_interval = 0.1`
+And here is an example of `yAxis_tickInterval = 0.1`
 
 ```
 [homepage]
     [[barometerchartname]]
         [[[barometer]]]
-            yaxis_tickinterval = 0.1
+            yAxis_tickInterval = 0.1
 ```
 
 ![tick interval 0.1](https://user-images.githubusercontent.com/3484775/58595072-7b9ccb80-823d-11e9-92ec-ff98225e3b21.png)
