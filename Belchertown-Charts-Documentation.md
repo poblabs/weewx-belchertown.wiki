@@ -438,9 +438,9 @@ Used with `xAxis_groupby`, this tells Highcharts the labels of the data to group
 
 **You will need to give the right labels, and do not expect all output to start with January**. For example, if you start a new database in June, then you would use `xAxis_categories = 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`. **It is up to you to provide the right labels for the data you're expecting. **
 
-If you are using `xaxis_groupby = year` then you don't need to use categories since the database provides the year in it's output. 
+If you are using `xAxis_groupby = year` then you don't need to use categories since the database provides the year in it's output. 
 
-***If you are not sure what categories to use**, then remove `xaxis_categories` all together, wait for the charts to regenerate, then you'll have the month digits, or the year digits as the group categories on the chart. You can then use that information to provide accurate `xaxis_categories`
+***If you are not sure what categories to use**, then remove `xAxis_categories` all together, wait for the charts to regenerate, then you'll have the month digits, or the year digits as the group categories on the chart. You can then use that information to provide accurate `xAxis_categories`
 
 ### yAxis
 * Example Config: `yAxis = 1`
@@ -632,11 +632,11 @@ In this example below, I am letting weewx define how many decimals from weewx.co
     [[windplt]]
         # The combined Wind Chart works best in this configuration
         title = Wind Speed and Direction
-        xAxis_min = 0
+        yAxis_min = 0
         [[[windDir]]]
             zIndex = 2
             yAxis = 1
-            xAxis_max = 360
+            yAxis_max = 360
             lineWidth = 0
             # This plot is to be shown on the Graphs Week page. So here we override the timespan default aggregate type to one specific to this chart
             aggregate_type = avg
@@ -652,7 +652,7 @@ In this example below, I am letting weewx define how many decimals from weewx.co
 ```
 This plot definition has three observations on one graph. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`). 
 
-Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`xAxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
+Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`yAxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
@@ -687,8 +687,8 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
         y_label = "W/m2"
     [[[UV]]]
         yAxis = 1
-        xAxis_min = 0
-        xAxis_max = 14
+        yAxis_min = 0
+        yAxis_max = 14
         color = "#90ed7d"
         y_label = "UV"
         name = UV Index
@@ -766,8 +766,8 @@ In this example you can also see how to enable markers using the series option `
     aggregate_type = max
     aggregate_interval = 86400 # 1 day
     gapsize = 86400000
-    xaxis_groupby = month
-    xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    xAxis_groupby = month
+    xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
 
     [[chart1]]
         title = "Average Climatological Values for 2018"
@@ -814,8 +814,8 @@ If you want Average Climatological Values for the current year use this config. 
         aggregate_type = max
         aggregate_interval = 86400 # 1 day
         gapsize = 86400000
-        xaxis_groupby = month
-        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        xAxis_groupby = month
+        xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
         [[[outTemp]]]
             zIndex = 2
             name = Max Temperature
@@ -856,21 +856,21 @@ The third chart shows you all the rain for 2018 grouped by month. This way you c
     [[rainmonthtotals]]
         title = Historical Rain Totals By Month
         subtitle = Rain Totals for All Months for All Time
-        xaxis_groupby = month
-        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        xAxis_groupby = month
+        xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
         [[[rainTotal]]]
             name = Rain Total
 
     [[rainyeartotals]]
         title = Historical Rain Totals By Year
-        xaxis_groupby = year
+        xAxis_groupby = year
         [[[rainTotal]]]
             name = Rain Total
 
     [[rain2018totals]]
         title = Rain Totals for 2018
-        xaxis_groupby = month
-        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        xAxis_groupby = month
+        xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
         time_length = year_specific
         year_specific = 2018
         [[[rainTotal]]]
@@ -1186,8 +1186,8 @@ Setting the yAxis label is easy! Just see one of the examples above.
     [[lightninggroupby]]
         title = Lightning Strikes This Year
         time_length = year
-        xaxis_groupby = month
-        xaxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        xAxis_groupby = month
+        xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
 
         [[[lightning_strikes]]]
             name = Lightning
