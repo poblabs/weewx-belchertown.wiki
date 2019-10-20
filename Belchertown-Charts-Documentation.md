@@ -18,6 +18,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The weatherRange observation](#the-weatherrange-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
     - [title](#title)
+    - [page_content](#page_content)
     - [time_length](#time_length)
     - [time_ago](#time_ago)
     - [day_specific](#day_specific)
@@ -69,6 +70,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
         - [To graph a specific day](#to-graph-a-specific-day)
         - [To graph a specific month](#to-graph-a-specific-month)
         - [To graph a specific year](#to-graph-a-specific-year)
+        - [To graph a specific time span](#to-graph-a-specific-time-span)
         - [To graph all times in your database](#to-graph-all-times-in-your-database)
     - [yAxis Labels](#yaxis-labels)
         - [No yAxisLabel override defined](#no-yaxislabel-override-defined)
@@ -212,6 +214,25 @@ If you want to have a weather radial for another year or time, just change the `
 ### title
 
 The title value directly beneath the graph group name (like [day] or [week]) will be the title of the graph group on the graphs page. This will also be useful for the All Graphs page so you can give each section their own individual title.
+
+### page_content
+
+As of version 1.1 you can specify a graphs page content or description using full HTML with the `page_content` setting. This area shows up under the page's title and above the graphs. The setting can be on 1 single line, or you can expand it onto multiple lines if you use 3 `"` which denote a multi-line string in Python. A multi line string only has an advantage on the readability of the content. Otherwise they act exactly the same. 
+
+Full HTML is accepted (div, center, bold, underline, etc.). 
+
+Here's an example on each way to use it:
+
+**Single Line**: 
+`page_content = "This graphs page shows all the observation readings from <b>this week</b>`
+
+**Multi Line**:
+```
+    page_content = """This is the 2019 bomb cyclone which hit the Northeast.
+    <br><br>
+    <b>To learn more about the bomb cyclone, <a href="https://en.wikipedia.org/wiki/Explosive_cyclogenesis">click here</a>!</b>
+    """
+```
 
 ### time_length
 
@@ -886,6 +907,8 @@ Have you made a pretty sweet chart that should be featured here? Let me know!
 ### Time Scales for Charts
 #### To graph days ago
 
+* Example config: `time_length = days_ago`
+
 You can also use `time_length = days_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 day ago. Use `time_ago = 7` to graph a single day plots from the 7th day ago. 
 
 ```
@@ -911,13 +934,19 @@ You can also use `time_length = days_ago` with supporting option of `time_ago = 
 
 #### To graph weeks ago
 
+* Example config: `time_length = weeks_ago`
+
 You can also use `time_length = weeks_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 week ago for the full week. Use `time_ago = 7` to graph a single week plots from the 7th week ago for that full week. 
 
 #### To graph months ago
 
+* Example config: `time_length = months_ago`
+
 You can also use `time_length = months_ago` with supporting option of `time_ago = 1` which will graph a single graph of plots for 1 month ago for the full month. Use `time_ago = 7` to graph a single month plots from the 7th month ago for that full month. 
 
 #### To graph years ago
+
+* Example config: `time_length = years_ago`
 
 You can also use `time_length = years_ago` with supporting option of `time_ago = 1` which will graph the plots for 1 year ago for the full year. Use `time_ago = 3` to graph a single year plots from the 3rd year ago for that full year. 
 
@@ -948,6 +977,9 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
 ```
 
 #### To graph a specific day
+
+* Example config: `time_length = day_specific`
+
 ```
 [halloween2017]
     button_text = "October 31, 2017"
@@ -971,6 +1003,9 @@ You can also use `time_length = years_ago` with supporting option of `time_ago =
 This configuration uses `time_length = day_specific` which has supporting options of `month_specific` which specifies the month, `day_specific` which specifies the day of the month and `year_specific` which specifies the year. All 3 combined will chart the temperature plots from October 31, 2017 from your database. 
 
 #### To graph a specific month
+
+* Example config: `time_length = month_specific`
+
 ```
 [august2016]
     # Chart Timespan Defaults
@@ -1000,6 +1035,9 @@ This configuration uses `time_length = day_specific` which has supporting option
 This configuration uses `time_length = month_specific` which has supporting options of `month_specific` which specifies the month and `year_specific` which specifies the year. All 2 combined will chart the temperature plots from August 1 through August 31, 2016 from your database. 
 
 #### To graph a specific year
+
+* Example config: `year_specific = 2018`
+
 ```
 [2018]
     # Chart Timespan Defaults
@@ -1026,6 +1064,42 @@ This configuration uses `time_length = month_specific` which has supporting opti
 ```
 
 This configuration uses `time_length = year_specific` which has supporting options of `year_specific` which specifies the year. This will chart the temperature plots from 2018 from your database.
+
+#### To graph a specific time span
+
+* Example config: 
+```
+    time_length = timespan_specific
+    timespan_start = START_TIMESTAMP
+    timespan_stop = STOP_TIMESTAMP
+```
+
+As of version 1.1, you can specify a specific timespan to graph. You need to provide the start timestamp and the end timestamp in the Unix Epoch format. The easiest way to get these epoch timestamps is to use a converter like [epochconverter.com](https://www.epochconverter.com/). Simply fill their form out for the time you need and it will return a timestamp. 
+
+For example, I want to graph the ["bomb cyclone"](https://en.wikipedia.org/wiki/Explosive_cyclogenesis) we had in New England on October 16 and October 17, 2019. So I find out that October 16, 2019 at 12:00:00 AM in the Eastern timezone is `1571198400`. That's my start time. My end time is October 17, 2019 at 11:59:59 AM, so my timestamp is `1571371199`
+
+With that I can make my graphs.conf configuration look like this:
+
+```
+[2019bombcyclone]
+    button_text = "2019 Bomb Cyclone"
+    show_button = true
+    time_length = timespan_specific
+    timespan_start = 1571198400
+    timespan_stop = 1571371199
+    gapsize = 300000
+    title = "2019 Bomb Cyclone"
+
+    [[barometerchart]]
+        title = Barometer
+        type = spline
+        [[[barometer]]]
+            color = "#BECC00"
+```
+
+This returns a chart which spans across the 2 days, it looks like this:
+
+![image](https://user-images.githubusercontent.com/3484775/67166483-d60a0600-f35d-11e9-95ea-945c706bb083.png)
 
 #### To graph all times in your database
 
