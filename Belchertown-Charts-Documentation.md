@@ -242,10 +242,10 @@ This is the time length the chart will show. There are two ways to define this.
     * week = calendar week starting at midnight. Week start day is defined in weewx.conf Station details.
      * month = calendar month starting on the 1st day of the month.
      * **(Default)** year = calendar year start on 1st day of the year.
-     * day_ago = calendar day starting at midnight the day before, or midnight on the day from time_ago.
-     * week_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in weewx.conf Station details.
-     * month_ago = calendar month starting on the 1st day of last month, or the month ago from time_ago.
-     * year_ago = calendar year starting on 1st day of last year, or the year ago from time_ago.
+     * days_ago = calendar day starting at midnight the day before, or midnight on the day from time_ago.
+     * weeks_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in weewx.conf Station details.
+     * months_ago = calendar month starting on the 1st day of last month, or the month ago from time_ago.
+     * years_ago = calendar year starting on 1st day of last year, or the year ago from time_ago.
      * day_specific = a specific day which you want to chart. Must be used in combination with options: day_specific, month_specific and year_specific
      * month_specific  = a specific month which you want to chart. Must be used in combination with options: month_specific and year_specific
      * year_specific = a specific year which you want to chart. Must be used in combination with option: year_specific
