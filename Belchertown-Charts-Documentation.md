@@ -446,14 +446,15 @@ This is the Highcharts chart type. Some valid ones are `line`, `spline`, `column
 ### xAxis_groupby
 In version 1.0 and 1.0.1 this was `xaxis_groupby`
 
-* Example config: `xAxis_groupby= year`
+* Example config: `xAxis_groupby = year`
+* Available options: `hour`, `day`, `month`, `year`. Defaults to `month`
 
 If you wish to group database values by a month or by a year you would want to use the `xAxis_groupby` option. This tells the Graph Generator to take the values received and group them by either month, or by year. Typically this is used in partnership with `xAxis_categories`
 
 ### xAxis_categories
 In version 1.0 and 1.0.1 this was `xaxis_categories`
 
-* Example config: `xAxis_categories= 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
+* Example config: `xAxis_categories = 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'`
 
 Used with `xAxis_groupby`, this tells Highcharts the labels of the data to group by. For example, if you're using `xAxis_groupby = month` then you'll want to list the names of the month for the expected data output. 
 
