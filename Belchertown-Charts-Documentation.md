@@ -17,6 +17,9 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The rainTotal observation](#the-raintotal-observation)
 - [The weatherRange observation](#the-weatherrange-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
+    - [credits](#credits)
+    - [credits_url](#credits_url)
+    - [credits_position](#credits_position)
     - [title](#title)
     - [page_content](#page_content)
     - [time_length](#time_length)
@@ -211,6 +214,21 @@ If you want to have a weather radial for another year or time, just change the `
 
 ## Detailed Configuration Settings Overview
 
+### credits
+* Example config: `credits = "Your Website Name"`
+
+The credits can be customized as a global option. This option would change the default Highcharts credits to your custom credit. Available as of 1.1
+
+### credits_url
+* Example config: `credits_url = "http://yoursite"`
+
+This changes the link if you were to click on the chart credit line. Available as of 1.1
+
+### credits_position
+* Example config: `credits_position = '{"align": "left", "x": "15"}'`
+
+This will change the position of the credits. In the example config, this moves the credit to the left of the chart. You can modify align, x and y positions. Available as of 1.1
+
 ### title
 
 The title value directly beneath the graph group name (like [day] or [week]) will be the title of the graph group on the graphs page. This will also be useful for the All Graphs page so you can give each section their own individual title.
@@ -283,10 +301,6 @@ Values are "true" or "false". This will show or hide the graph button on the Gra
 * Example config: `button_text = Today`
 
 This is the text of the button on the Graphs page. If no text is specified, the graph group name will be used. 
-
-### aggregate_type 
-
-This defines the aggregate of the chart values. Valid options are `None`, `avg`, `sum`, `min`, `max`
 
 ### color
 
