@@ -17,6 +17,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The rainTotal observation](#the-raintotal-observation)
 - [The weatherRange observation](#the-weatherrange-observation)
 - [Detailed Configuration Settings Overview](#detailed-configuration-settings-overview)
+    - [data_binding](#data_binding)
     - [credits](#credits)
     - [credits_url](#credits_url)
     - [credits_position](#credits_position)
@@ -64,6 +65,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
         - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
         - [Average Climate Values Chart](#average-climate-values-chart)
         - [Grouping rain totals](#grouping-rain-totals)
+        - [Using data_binding](#using-data_binding)
         - [Your chart!](#your-chart)
     - [Time Scales for Charts](#time-scales-for-charts)
         - [To graph days ago](#to-graph-days-ago)
@@ -213,6 +215,11 @@ If you want to have a weather radial for another year or time, just change the `
 
 
 ## Detailed Configuration Settings Overview
+
+### data_binding
+* Example config: `data_binding = lightning_binding`
+
+This allows you to show observations from a separate database than your primary archive database. Helpful if you have multiple sources of data (like lightning, an additional SDR, etc). [See example below on how to use this option.](#using-data_binding)
 
 ### credits
 * Example config: `credits = "Your Website Name"`
@@ -915,6 +922,30 @@ The third chart shows you all the rain for 2018 grouped by month. This way you c
 ```
 
 ![image](https://user-images.githubusercontent.com/3484775/58741235-b2f9ac80-83e4-11e9-8855-164df32531c5.png)
+
+#### Using data_binding
+If you have data in another database than the primary weewx database, then you can use the data_binding option to retrieve that data to visualize it in a chart. For example if you have a lightning sensor, or an SDR Receiver and it's logging to a separate database you can use a config similar to this one. 
+
+Things to notice, `data_binding` is below the 2 bracket section, and the words in the 3 brackets must match the column name in your custom database. 
+
+    [homepage]
+        [[lightning_binding_test]]
+        title = Lightning  Binding
+        data_binding = lightning_binding  
+        yAxisLabel =  ""
+        time_length = year  
+        xAxis_groupby = day
+        [[[distance_km]]]
+            name = Lightning  Distance KM  
+            type = column  
+            yAxisLabel =  Lightning  Count  
+        [[[distance_mi]]]
+            name = Lightning  Distance  (mi)
+            type = column
+
+This would produce a chart similar to this one:
+
+![lightning_binding_chart](https://user-images.githubusercontent.com/3484775/76168524-03a5ef00-6147-11ea-8bcf-5a05cb173f58.jpg)
 
 #### Your chart!
 Have you made a pretty sweet chart that should be featured here? Let me know! 
