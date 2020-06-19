@@ -1,3 +1,4 @@
+
 # Belchertown Charts 
 
 ## Introduction
@@ -52,6 +53,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [gapSize](#gapsize)
     - [connectNulls](#connectnulls)
     - [zIndex](#zindex)
+    - [exporting](#exporting)
     - [tooltip_date_format](#tooltip_date_format)
     - [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
 - [Example plot definitions](#example-plot-definitions)
@@ -573,6 +575,16 @@ In addition to `gapSize`, if your sensor **purposefully** does not send data at 
 * Example config: `zIndex = 1`
 
 The zIndex allows you to bring chart points to the front or back of other points. 
+
+### exporting
+* Example config: 
+```
+[homepage]
+    title = Page Title
+    exporting = 1
+```
+
+Exporting enables the menu on the chart to allow exporting the graph as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
 
 ### tooltip_date_format
 * Example config: `tooltip_date_format = "dddd LL"`
