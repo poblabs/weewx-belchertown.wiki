@@ -1,4 +1,3 @@
-
 # Belchertown Charts 
 
 ## Introduction
@@ -54,6 +53,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [connectNulls](#connectnulls)
     - [zIndex](#zindex)
     - [exporting](#exporting)
+    - [legend](#legend)
     - [tooltip_date_format](#tooltip_date_format)
     - [Almost every Highcharts Series options are accepted!](#almost-every-highcharts-series-options-are-accepted)
 - [Example plot definitions](#example-plot-definitions)
@@ -585,6 +585,17 @@ The zIndex allows you to bring chart points to the front or back of other points
 ```
 
 Exporting enables the menu on the chart to allow exporting the graph as an image, pdf or make it printable. This will allow any visitor to your site to save the chart as an image, pdf, etc.
+
+### legend
+* Example config:
+```
+    [[windrosechart]]
+        title = Wind Rose
+        legend = false
+        [[[windRose]]]
+```
+
+**Available in version 1.2** This setting allows you to enable or disable the legend on the chart. This option is enabled by default. 
 
 ### tooltip_date_format
 * Example config: `tooltip_date_format = "dddd LL"`
