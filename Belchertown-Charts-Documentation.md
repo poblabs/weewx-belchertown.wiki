@@ -269,6 +269,7 @@ This is the time length the chart will show. There are two ways to define this.
     * week = calendar week starting at midnight. Week start day is defined in weewx.conf Station details.
      * month = calendar month starting on the 1st day of the month.
      * **(Default)** year = calendar year start on 1st day of the year.
+     * year_to_now = Jan 1 of the current year to the timestamp of when the report is run. See below for more info.
      * days_ago = calendar day starting at midnight the day before, or midnight on the day from time_ago.
      * weeks_ago = calendar week starting last week at midnight, or the week ago from time_ago. Week start day is defined in weewx.conf Station details.
      * months_ago = calendar month starting on the 1st day of last month, or the month ago from time_ago.
@@ -284,6 +285,8 @@ This is the time length the chart will show. There are two ways to define this.
 	* 31536000 = Use this for year. This will graph the last 365 days as a rolling time period.
 
 * **NOTE**: If you do not specify a time_length, the global default will be used and that is set for 90000 seconds (25 hours)
+
+* `year_to_now`: In weewx 4, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
 
 ### time_ago
 
