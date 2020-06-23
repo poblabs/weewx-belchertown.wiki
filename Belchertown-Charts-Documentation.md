@@ -770,13 +770,13 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
         name = Theoretical Max Solar Radiation
         type = area
         color = "#f7f2b4"
-        y_label = "W/m2"
+        yAxis_label = "W/m2"
     [[[UV]]]
         yAxis = 1
         yAxis_min = 0
         yAxis_max = 14
         color = "#90ed7d"
-        y_label = "UV"
+        yAxis_label = "UV"
         name = UV Index
         zIndex = 2
 ```
@@ -1385,7 +1385,7 @@ The defaults in this skin have proven to be a good baseline for the number of ch
 - Special rainTotal Observation Type:
 The weewx archive type `"rain"` actually counts "bucket tips". That is, when the rain fills your rain collector and the bucket tips to count that rain measurement. The chart generated for `rain` will only show when the bucket tipped. It is not an aggregated total. Using the special built in **`"rainTotal"`** observation - unique to Belchertown - will increment those bucket tips across the graph's time period, showing you the **total rain calculation** for that time period. This means that any calculated rain total which precedes the beginning of the graph time period will **not** be added to the rain total plotted on the graph. 
 
-- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that weewx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `y_label`. Within your chart group, add `y_label = Your Label Here` and the chart will display this text. For example in this chart configuration maxSolarRad is the last observation, so that will be what's used for the yAxis label. Since weewx doesn't have a label for maxSolarRad built-in, it'll be an empty `()` on the chart. So in this example you can see I'm adding my own custom label for that observation.
+- A missing Y Axis label. If your yAxis label is missing, it may mean that the observation doesn't have a label that weewx has built-in. You can do 1 of two things. First, re-order the items in the chart so the last observation is different since this is the label typically used. If that doesn't solve it, then you can add a custom yAxis label using `yAxis_label`. Within your chart group, add `yAxis_label = Your Label Here` and the chart will display this text. For example in this chart configuration maxSolarRad is the last observation, so that will be what's used for the yAxis label. Since weewx doesn't have a label for maxSolarRad built-in, it'll be an empty `()` on the chart. So in this example you can see I'm adding my own custom label for that observation.
 
 ```
     [[solarRadGraph]]
@@ -1393,7 +1393,7 @@ The weewx archive type `"rain"` actually counts "bucket tips". That is, when the
         [[[radiation]]]
             name = Solar Radiation
         [[[maxSolarRad]]]
-            y_label = "W/m²"
+            yAxis_label = "W/m²"
             name = Theoretical Max Solar Radiation
 ```
 
