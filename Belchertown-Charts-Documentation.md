@@ -505,7 +505,24 @@ By setting this will give the yAxis label a full custom override from the built-
 ### yAxis_label_unit
 In version 1.0 and 1.0.1 this was `yAxisLabel_unit`
 
-You can specify a custom unit label for the yAxis label. For example, a value of `yAxis_label_unit = "W/m2"` will put the "W/m2" inside the yAxis label's parenthesis. 
+You can specify a custom unit label for the yAxis label. For example, a value of `yAxis_label_unit = "W/m2"` will put the "W/m2" inside the yAxis label's parenthesis.
+
+To use `yAxis_label_unit` you need to also specify `yAxis_label`. Here's a proper example:
+
+```
+    [[chart1]]
+        title = Temperature
+        yAxis_label = "Test yAxis Label"
+        yAxis_label_unit = "test unit here"
+        [[[outTemp]]]
+            zIndex = 1
+            name = Temperature
+        [[[windchill]]]
+        [[[heatindex]]]
+        [[[dewpoint]]]
+```
+
+![image](https://user-images.githubusercontent.com/3484775/85408753-ee58a300-b532-11ea-9b07-47867747d585.png)
 
 ### yAxis_min and yAxis_max
 In version 1.0 and 1.0.1 this was `yaxis_min` and `yaxis_max`
