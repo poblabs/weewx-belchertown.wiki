@@ -62,6 +62,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [Example Chart Types](#example-chart-types)
         - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter-area-and-line-plots)
         - [Wind Rose](#wind-rose)
+        - [Hays Chart](#hays-chart)
         - [UV and Solar Radiation](#uv-and-solar-radiation)
         - [Stacked Column Graph](#stacked-column-graph)
         - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
@@ -772,6 +773,29 @@ You can also change the colors of each wind speed group (known as beauford group
 ```
 
 ![Wind Rose](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windrose.png)
+
+---
+
+### Hays Chart
+
+**Available in skin 1.2**
+
+```
+    [[chartName]]
+        [[[haysChart]]]
+```
+
+The Hays Chart is an emulation of the Mount Washington Observatory's wind chart (seen below). The only observation you need to get started is `[[[haysChart]]]`
+
+The hays chart represents the hour of the day in a circle, with the wind speeds wrapping around, indicating the wind speed and time in the circular chart. 
+
+* Here's the Mount Washington Observatory Hays Chart
+
+![Mount Washington Observatory Hays Chart](https://user-images.githubusercontent.com/46248396/85958580-7fc97a00-b964-11ea-8b39-3a6af91691fe.jpeg)
+
+* And here's the skin's emulation of the same chart:
+
+![Belchertown Skin Hays Chart](https://user-images.githubusercontent.com/46248396/85959304-96be9b00-b969-11ea-91bc-fbfa03c7b14a.jpeg)
 
 ---
 
