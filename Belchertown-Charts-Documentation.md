@@ -781,13 +781,21 @@ You can also change the colors of each wind speed group (known as beauford group
 **Available in skin 1.2**
 
 ```
-    [[chartName]]
-        [[[haysChart]]]
+[[exampleChart]]
+    title = Wind Speed Today
+    time_length = today
+    [[[haysChart]]]
+        color = "#ff4500"
+        yAxis_softMax = 25
 ```
 
 The Hays Chart is an emulation of the Mount Washington Observatory's wind chart (seen below). The only observation you need to get started is `[[[haysChart]]]`
 
 The hays chart represents the hour of the day in a circle, with the wind speeds wrapping around, indicating the wind speed and time in the circular chart. 
+
+The `color` option to change the color of the observation. 
+
+The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a static yAxis. Anything above this soft max should get shown automatically by HighCharts.
 
 * Here's the Mount Washington Observatory Hays Chart
 
