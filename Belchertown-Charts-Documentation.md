@@ -1,3 +1,4 @@
+
 # Belchertown Charts 
 
 ## Introduction
@@ -314,6 +315,8 @@ As of skin version 1.2. Example config:
 ```
 
 Setting this to true will force the starting time of the chart to start at midnight. 
+
+Available in these time_length options: `hour_ago_to_now`, `day_ago_to_now`, `week_ago_to_now`, `month_ago_to_now`, `year_ago_to_now`, `timestamp_ago_to_now` and the seconds for the rolling graph.
 
 ### time_ago
 
