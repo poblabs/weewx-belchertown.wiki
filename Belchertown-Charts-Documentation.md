@@ -24,6 +24,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [title](#title)
     - [page_content](#page_content)
     - [time_length](#time_length)
+    - [start_at_midnight](#start_at_midnight)
     - [time_ago](#time_ago)
     - [day_specific](#day_specific)
     - [month_specific](#month_specific)
@@ -278,6 +279,13 @@ This is the time length the chart will show. There are two ways to define this.
      * day_specific = a specific day which you want to chart. Must be used in combination with options: day_specific, month_specific and year_specific
      * month_specific  = a specific month which you want to chart. Must be used in combination with options: month_specific and year_specific
      * year_specific = a specific year which you want to chart. Must be used in combination with option: year_specific
+     * `year_to_now`: In **weewx 4**, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
+     * hour_ago_to_now = Use with `time_ago` to specify the number of hours ago to chart up until the current time. Example: `time_ago = 5` would chart 5 hours ago to now.
+     * day_ago_to_now = Use with `time_ago` to specify the number of days ago to chart up until the current time. Example: `time_ago = 5` would chart 5 days ago to now.
+     * week_ago_to_now = Use with `time_ago` to specify the number of weeks ago to chart up until the current time. Example: `time_ago = 5` would chart 5 weeks ago to now.
+     * month_ago_to_now = Use with `time_ago` to specify the number of months ago to chart up until the current time. Example: `time_ago = 5` would chart 5 months  ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
+     * year_ago_to_now = Use with `time_ago` to specify the number of years ago to chart up until the current time. Example: `time_ago = 5` would chart 5 years ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
+     * timestamp_ago_to_now = Use with `time_ago` to specify the Unix epoch timestamp to start the chart with up until the current time. Example: `time_ago = 1581810900` would chart February 15, 2020 at 6:55pm to now. You can [use a website like this one]([https://www.epochconverter.com/](https://www.epochconverter.com/)) to find the Unix epoch you want for `time_ago`.
      * all = all time within the database
 2. Use seconds to graph a rolling time period. Some examples are:
 	* 90000 = Use this for day. This will graph the last 25 hours as a rolling time period.
@@ -287,7 +295,25 @@ This is the time length the chart will show. There are two ways to define this.
 
 * **NOTE**: If you do not specify a time_length, the global default will be used and that is set for 90000 seconds (25 hours)
 
-* `year_to_now`: In weewx 4, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
+### start_at_midnight
+
+Example config:
+
+```
+[timetestchart]
+    title = Time Test Chart
+    show_button = true
+    button_text = Time Test Chart
+    gapsize = 300000
+
+    [[chart1]]
+        title = Temperature
+        time_length = day_ago_to_now
+        time_ago = 1
+        start_at_midnight = true
+```
+
+Setting this to true will force the starting time of the chart to start at midnight. 
 
 ### time_ago
 
