@@ -279,13 +279,13 @@ This is the time length the chart will show. There are two ways to define this.
      * day_specific = a specific day which you want to chart. Must be used in combination with options: day_specific, month_specific and year_specific
      * month_specific  = a specific month which you want to chart. Must be used in combination with options: month_specific and year_specific
      * year_specific = a specific year which you want to chart. Must be used in combination with option: year_specific
-     * `year_to_now`: In **weewx 4**, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
-     * hour_ago_to_now = Use with `time_ago` to specify the number of hours ago to chart up until the current time. Example: `time_ago = 5` would chart 5 hours ago to now.
-     * day_ago_to_now = Use with `time_ago` to specify the number of days ago to chart up until the current time. Example: `time_ago = 5` would chart 5 days ago to now.
-     * week_ago_to_now = Use with `time_ago` to specify the number of weeks ago to chart up until the current time. Example: `time_ago = 5` would chart 5 weeks ago to now.
-     * month_ago_to_now = Use with `time_ago` to specify the number of months ago to chart up until the current time. Example: `time_ago = 5` would chart 5 months  ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
-     * year_ago_to_now = Use with `time_ago` to specify the number of years ago to chart up until the current time. Example: `time_ago = 5` would chart 5 years ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
-     * timestamp_ago_to_now = Use with `time_ago` to specify the Unix epoch timestamp to start the chart with up until the current time. Example: `time_ago = 1581810900` would chart February 15, 2020 at 6:55pm to now. You can [use a website like this one]([https://www.epochconverter.com/](https://www.epochconverter.com/)) to find the Unix epoch you want for `time_ago`.
+     * `year_to_now`: As of skin version 1.2. In **weewx 4**, the method which gets results from the database for `archiveYearSpan` (aka `time_length = year`) will return a full year's worth of data - even if the year hasn't ended. So if your chart is being created on February 1, you'll have data from Jan 1 to Feb 1, but the chart will continue to Dec 31 with empty plots. If you do not want a semi-empty chart, and instead want Jan 1 to "today", then use the `year_to_now` for `time_length`.
+     * hour_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the number of hours ago to chart up until the current time. Example: `time_ago = 5` would chart 5 hours ago to now.
+     * day_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the number of days ago to chart up until the current time. Example: `time_ago = 5` would chart 5 days ago to now.
+     * week_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the number of weeks ago to chart up until the current time. Example: `time_ago = 5` would chart 5 weeks ago to now.
+     * month_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the number of months ago to chart up until the current time. Example: `time_ago = 5` would chart 5 months  ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
+     * year_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the number of years ago to chart up until the current time. Example: `time_ago = 5` would chart 5 years ago to now. **Note**: use this with an `aggregate_type` and `aggregate_interval` to prevent excessively large charts.
+     * timestamp_ago_to_now = As of skin version 1.2. Use with `time_ago` to specify the Unix epoch timestamp to start the chart with up until the current time. Example: `time_ago = 1581810900` would chart February 15, 2020 at 6:55pm to now. You can [use a website like this one]([https://www.epochconverter.com/](https://www.epochconverter.com/)) to find the Unix epoch you want for `time_ago`.
      * all = all time within the database
 2. Use seconds to graph a rolling time period. Some examples are:
 	* 90000 = Use this for day. This will graph the last 25 hours as a rolling time period.
@@ -297,7 +297,7 @@ This is the time length the chart will show. There are two ways to define this.
 
 ### start_at_midnight
 
-Example config:
+As of skin version 1.2. Example config:
 
 ```
 [timetestchart]
