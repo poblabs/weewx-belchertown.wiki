@@ -777,14 +777,17 @@ Here's an example of how the plot specified by the settings above looks:
 ---
 
 #### Wind Rose
+A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]` to get started.
+
+A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
+
+To create the wind rose, use this in your graphs.conf:
+
 ```
 [[roseplt]]
     title = Wind Rose
     [[[windRose]]]
 ```
-A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]` to get started.
-
-A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
 
 You can also change the colors of each wind speed group (known as beauford group) by specifying the color as a hex option like below. Group 0 is the first group representing the slowest wind speed all the way up through to group 6 which is the fastest.
 
@@ -792,13 +795,13 @@ You can also change the colors of each wind speed group (known as beauford group
 [[roseplt]]
     title = Wind Rose
     [[[windRose]]]
-        beauford0 = “#1278c8
-        beauford1 = “#1fafdd
-        beauford2 = “#71bc3c
-        beauford3 = “#ffae00
-        beauford4 = “#ff7f00
-        beauford5 = “#ff4500
-        beauford6 = “#9f00c5
+        beauford0 = "#1278c8"
+        beauford1 = "#1fafdd"
+        beauford2 = "#71bc3c"
+        beauford3 = "#ffae00"
+        beauford4 = "#ff7f00"
+        beauford5 = "#ff4500"
+        beauford6 = "#9f00c5"
 ```
 
 ![Wind Rose](https://github.com/poblabs/weewx-belchertown/blob/master/assets/windrose.png)
