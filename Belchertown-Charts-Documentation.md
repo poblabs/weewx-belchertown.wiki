@@ -789,7 +789,7 @@ To create the wind rose, use this in your graphs.conf:
     [[[windRose]]]
 ```
 
-You can also change the colors of each wind speed group (known as beauford group) by specifying the color as a hex option like below. Group 0 is the first group representing the slowest wind speed all the way up through to group 6 which is the fastest.
+**OPTIONAL**: You can also change the colors of each wind speed group (known as beauford group) by specifying the color as a hex option like below. Group 0 is the first group representing the slowest wind speed all the way up through to group 6 which is the fastest.
 
 ```
 [[roseplt]]
