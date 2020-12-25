@@ -65,6 +65,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
         - [Wind Graph with scatter, area, and line plots](#wind-graph-with-scatter-area-and-line-plots)
         - [Wind Rose](#wind-rose)
         - [Hays Chart](#hays-chart)
+        - [Air Quality Index (AQI) chart](#aqi-chart)
         - [UV and Solar Radiation](#uv-and-solar-radiation)
         - [Stacked Column Graph](#stacked-column-graph)
         - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
@@ -836,6 +837,32 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 * And here's the skin's emulation of the same chart:
 
 ![Belchertown Skin Hays Chart](https://user-images.githubusercontent.com/46248396/85959304-96be9b00-b969-11ea-91bc-fbfa03c7b14a.jpeg)
+
+---
+
+### AQI chart
+
+```
+[[exampleChart]]
+    title = Air Quality Index
+    [[[aqiChart]]]
+```
+
+If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special chart that graphs current AQI. AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
+
+The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” To translate the descriptions into a different language, specify the new labels in skin.conf as follows:
+```
+[StdReport]
+    [[Belchertown]]
+        [[[Labels]]]
+            [[[[Generic]]]]
+                aqi_good = bon
+                aqi_moderate = modéré
+                aqi_usg = mauvais pour certains
+                aqi_unhealthy = mauvais
+                aqi_very_unhealthy = très mauvais
+                aqi_hazardous = dangereux
+```
 
 ---
 
