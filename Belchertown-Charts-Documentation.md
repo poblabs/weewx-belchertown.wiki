@@ -67,6 +67,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
         - [Hays Chart](#hays-chart)
         - [Air Quality Index (AQI) chart](#aqi-chart)
         - [UV and Solar Radiation](#uv-and-solar-radiation)
+        - [Gauge Chart](#gauge-chart)
         - [Stacked Column Graph](#stacked-column-graph)
         - [Mirrored Stacked Column Chart](#mirrored-stacked-column-chart)
         - [Average Climate Values Chart](#average-climate-values-chart)
@@ -864,6 +865,8 @@ The categories used are the default US-EPA labels in American English: â€œgood,â
                 aqi_hazardous = dangereux
 ```
 
+![E91F439A-B18F-498A-86DC-2F26B1660E2B](https://user-images.githubusercontent.com/46248396/103173801-70e85500-482b-11eb-8382-27ec7a16d989.jpeg)
+
 ---
 
 #### UV and Solar Radiation
@@ -892,6 +895,61 @@ The categories used are the default US-EPA labels in American English: â€œgood,â
 This plot combines the UV, Solar Radiation and maxSolarRad observations into 1 chart. **Note**: The `maxSolarRad` observation is not a default for weewx. It requires `pyephem` to be installed and your weewx schema to be extended. The maxSolarRad is displayed here in an area chart, with a background yellow color fill. The UV chart is on the right yAxis with a minimum of 0 and maximum of 14 for that axis. The solar radiation only has a color override, which returns this graph. Thanks to Belchertown user @41south for this great graph combination!
 
 ![UV and Solar Radiation](https://github.com/poblabs/weewx-belchertown/blob/master/assets/solar_uv_mixed_area_plot.jpg)
+
+#### Gauge Chart
+
+The gauge chart option displays a single value in a gauge style. Useful for measurements with a set maximum and minimum, like relative humidity. Color, rounded ends, maximum/minimum are all customizable. Defaults to a scale from 0-100.
+
+Basic config:
+```
+    [[exampleGauge]]
+        title = Example gauge chart
+        type = gauge
+        [[[outTemp]]]
+```
+![D8B875B4-14AF-4DC1-B7CC-FCC3388A80AF](https://user-images.githubusercontent.com/46248396/103161671-638f8400-47b3-11eb-8444-4b5bf8c056f4.jpeg)
+
+Rounded ends with custom color:
+```
+    [[exampleGauge]]
+        title = Example gauge chart
+        type = gauge
+        [[[outTemp]]]
+            rounded = 1
+            color = "#f7a35c"
+```
+![F6457958-CF52-49CE-B949-C66648349552](https://user-images.githubusercontent.com/46248396/103161702-c97c0b80-47b3-11eb-89be-9c923e8f6f4b.jpeg)
+
+Color can be set to change based on the value being displayed. You can specify up to 7 colors. Both the color and the color position must be specified. Once the value rises above a given position, the corresponding color will be set. In this example, the wind speed has exceeded `color7_position`, so `color7` is displayed. If the wind speed were 24 MPH, `color4` would be used. `color1` is used as the default if the value is below all set positions (if wind speed is <3 MPH in this example).
+
+```
+    [[exampleGauge]]
+        title = Example gauge chart
+        type = gauge
+        [[[windGust]]]                                                                                                                        
+                rounded = 1      
+                colors_enabled = 1                                                                                                                
+                color1_position = 3                                                                                                              
+                color1 = "#1278c8"                                                                                                               
+                color2_position = 7                                                                                                              
+                color2 = "#1fafdd"                                                                                                               
+                color3_position = 12                                                                                                             
+                color3 = "#71bc3c"                                                                                                               
+                color4_position = 20                                                                                                             
+                color4 = "#ffae00"                                                                                                               
+                color5_position = 30                                                                                                             
+                color5 = "#ff7f00"                                                                                                               
+                color6_position = 40                                                                                                             
+                color6 = "#ff4500"                                                                                                               
+                color7_position = 50                                                                                                             
+                color7 = "#9f00c5"
+                yAxis_min = 0
+                yAxis_max = 70
+```
+![6F1B90B3-A452-4CDB-BE8D-4538B0241DA8](https://user-images.githubusercontent.com/46248396/103161638-c16f9c00-47b2-11eb-8029-e0c571c1ac66.jpeg)
+
+Use the `time_length`, `aggregate_type`, and `aggregate_interval` options together to display max/min/average values over a desired timespan. For example, maximum wind gust for the past week, or average humidity for today.
+
 
 #### Stacked Column Graph
 ```
