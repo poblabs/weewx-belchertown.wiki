@@ -948,6 +948,8 @@ Color can be set to change based on the value being displayed. You can specify u
 ```
 ![6F1B90B3-A452-4CDB-BE8D-4538B0241DA8](https://user-images.githubusercontent.com/46248396/103161638-c16f9c00-47b2-11eb-8029-e0c571c1ac66.jpeg)
 
+If using custom changing colors, you can also set a different label for each category that displays instead of the default unit label. Set with `color1_label`, `color2_label`, etc.
+
 Use the `time_length`, `aggregate_type`, and `aggregate_interval` options together to display max/min/average values over a desired timespan. For example, maximum wind gust for the past week, or average humidity for today.
 
 
