@@ -851,19 +851,7 @@ The `yAxis_softMax` allows you to specify a soft max for the yAxis if you want a
 
 If `forecast_enabled = 1` and `forecast_provider = “aeris”` are set in weewx.conf, you can configure a special chart that graphs current AQI. AQI is taken from the closest reporting station within 25 miles. The color of the chart changes to match the US-EPA AQI category standards: green for healthy, up through dark maroon for hazardous. The colors have been adjusted a little bit to match the skin colors better.
 
-The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” To translate the descriptions into a different language, specify the new labels in skin.conf as follows:
-```
-[StdReport]
-    [[Belchertown]]
-        [[[Labels]]]
-            [[[[Generic]]]]
-                aqi_good = bon
-                aqi_moderate = modéré
-                aqi_usg = mauvais pour certains
-                aqi_unhealthy = mauvais
-                aqi_very_unhealthy = très mauvais
-                aqi_hazardous = dangereux
-```
+The categories used are the default US-EPA labels in American English: “good,” “moderate,” “unhealthy for some” (modified from “unhealthy for sensitive groups”), “unhealthy,” “very unhealthy,” and “hazardous.” You can update those labels in either weewx.conf or skin.conf as necessary—see the “Translating the skin” section of the readme.
 
 ![E91F439A-B18F-498A-86DC-2F26B1660E2B](https://user-images.githubusercontent.com/46248396/103173801-70e85500-482b-11eb-8382-27ec7a16d989.jpeg)
 
