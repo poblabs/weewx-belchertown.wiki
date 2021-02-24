@@ -219,7 +219,7 @@ If you want to have a weather range for another year or time, just change the `t
 ```
 ![image](https://user-images.githubusercontent.com/3484775/64968100-98eab980-d86f-11e9-86e8-40937eda0f33.png)
 
-By default, the chart returned is a Highcharts columnrange chart. You can change it to an arearange chart by setting `area_mode` in the weather range settings:
+By default, the chart returned is a Highcharts columnrange chart. You can change it to an arearange chart by setting `area_mode` in the weather range settings (note this display mode does NOT work in radial/polar mode due to Highcharts limitations):
 
 ```
 [weatherRadialGraphGroup]
