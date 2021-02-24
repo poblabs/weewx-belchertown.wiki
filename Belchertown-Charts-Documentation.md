@@ -201,7 +201,7 @@ For detailed configuration please refer to the documentation sections below, but
 ```
 ![image](https://user-images.githubusercontent.com/3484775/64967931-54f7b480-d86f-11e9-9fd1-5e51b772ff34.png)
 
-If you want to have a weather radial for another year or time, just change the `time_length` option. For example, here's the output for my temperature from 2018:
+If you want to have a weather range for another year or time, just change the `time_length` option. For example, here's the output for my temperature from 2018:
 
 ```
 [weatherRadialGraphGroup]
@@ -218,6 +218,23 @@ If you want to have a weather radial for another year or time, just change the `
             range_type = outTemp
 ```
 ![image](https://user-images.githubusercontent.com/3484775/64968100-98eab980-d86f-11e9-86e8-40937eda0f33.png)
+
+By default, the chart returned is a Highcharts columnrange chart. You can change it to an arearange chart by setting `area_mode` in the weather range settings:
+
+```
+[weatherRadialGraphGroup]
+    title = Temperature Range Radial
+    show_button = true
+    button_text = Weather Radial
+    time_length = year
+
+    [[radialChartName]]
+        title = Temperature Ranges for Past Year
+        [[[weatherRange]]]
+            range_type = outTemp
+            area_mode = 1
+```
+<img width="1188" alt="Screen Shot 2021-02-23 at 1 13 11 PM" src="https://user-images.githubusercontent.com/46248396/108888226-2be96080-75d9-11eb-9ad0-2f47d877d652.png">
 
 
 
