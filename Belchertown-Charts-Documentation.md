@@ -337,6 +337,78 @@ Setting this to true will force the starting time of the chart to start at midni
 
 Available in these time_length options: `hour_ago_to_now`, `day_ago_to_now`, `week_ago_to_now`, `month_ago_to_now`, `year_ago_to_now`, `timestamp_ago_to_now` and the seconds for the rolling graph.
 
+### start_at_whole_hour
+
+As of skin version 1.3b1
+
+Setting this to true will force the starting time of the chart to the beginning of a whole our. For example, if the the chart would start without this option at 6:25, it will start at with this option at 6:00. That can be used together with `aggregate_interval = hour` to get an hourly chart.
+
+This is an example for a char of hourly rain:
+```
+    [[chart3a]]
+        title = Regen
+        yAxis_tickinterval=0.2
+        aggregate_interval = hour
+        start_at_whole_hour = true
+        exporting = 1
+        [[[rain]]]
+            observation_type=rain
+            aggregate_type=sum
+            type=column
+            pointWidth=10
+        [[[rainRate]]]
+            yAxis=1
+            observation_type=rainRate
+            aggregate_type=max
+```
+
+### start_at_beginning_of_month
+
+As of skin version 1.3b1
+
+Setting this to true will force the starting timestamp of the chart to the beginning of a month. For example, if the chart would start without this option at 6:25 on June 15th, it will start with this option at 0:00 on June 1st. That can be used together with `aggregate_interval = month` to get an monthly chart.
+
+This is an example for a climatological chart of the last 12 months:
+```
+    [[Climate]]
+        title = Climate Chart
+        aggregate_interval = month # 2629800 # month int(365.25/12*86400)
+        time_length = month_ago_to_now
+        time_ago = 12
+        start_at_midnight = true
+        start_at_beginning_of_month = true
+        exporting = 1
+        gapsize = 86400000
+        [[[rain]]]
+            type = column
+            aggregate_type = sum
+            name = Rain
+            pointWidth = 20
+            yAxis = 1
+            yAxis_label = "Rain (mm)"
+        [[[outTemp]]]
+            yAxis_label = "Temperature (°C)"
+            type = spline
+            aggregate_type = max
+            zIndex = 1
+            name = Max Temperature
+            color = "#fc0404"
+            [[[[marker]]]]
+                enabled = true
+                radius = 4
+        [[[outTemp_min]]]
+            yAxis_label = "Temperature (°C)"
+            type = spline
+            name = Min Temperature
+            observation_type = outTemp
+            aggregate_type = min
+            zIndex = 2
+            color = "#173c6a"
+            [[[[marker]]]]
+                enabled = true
+                radius = 4
+```
+
 ### time_ago
 
 If your time_length is one of the `_ago` options, you can specify how far back in history you want to go with time_ago. For example if you set "year_ago" for time_length, then you can use "time_ago = 2" to get a graph for 2 years ago. Same for day, week and month. 
@@ -428,9 +500,14 @@ Example full config which would only generate new chart data daily (24 hours) af
 ```
 
 ### aggregate_type 
+
 * Example config: `aggregate_type = max`
 
 This defines the aggregate of the chart values. Valid options are `None`, `avg`, `sum`, `min`, `max`
+
+### aggregate_interval
+
+This defines the aggregation interval to use with `aggregate_type` defined before. The value is in seconds. The following words can be used, too: `hour`, `day`, `week`, `month`, `year`.
 
 ### numberFormat
 Example config: 
