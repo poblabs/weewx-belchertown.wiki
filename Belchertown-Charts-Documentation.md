@@ -514,10 +514,12 @@ This enables the average of maximum , minimum or sum values over the following x
 It is particularly useful for displaying such things as average monthly rainfall per month for all years.
 
 Example use to display average monthly rainfall
+```
 xAxis_groupby = month
 aggregate_type = avg
 average_type = sum
 It does not matter whether you use rain or rainTotal
+```
 
 ### numberFormat
 Example config: 
