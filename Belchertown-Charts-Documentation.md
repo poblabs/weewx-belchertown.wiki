@@ -509,6 +509,16 @@ This defines the aggregate of the chart values. Valid options are `None`, `avg`,
 
 This defines the aggregation interval to use with `aggregate_type` defined before. The value is in seconds. The following words can be used, too: `hour`, `day`, `week`, `month`, `year`.
 
+### average_type
+This enables the average of maximum , minimum or sum values over the following xAxis_groupby settings: hour, day, month, year. It can take one of four values: None, max, min or sum.
+It is particularly useful for displaying such things as average monthly rainfall per month for all years.
+
+Example use to display average monthly rainfall
+xAxis_groupby = month
+aggregate_type = avg
+average_type = sum
+It does not matter whether you use rain or rainTotal
+
 ### numberFormat
 Example config: 
 ```
@@ -702,16 +712,6 @@ And here is an example of `yAxis_tickInterval = 0.1`
 ```
 
 ![tick interval 0.1](https://user-images.githubusercontent.com/3484775/58595072-7b9ccb80-823d-11e9-92ec-ff98225e3b21.png)
-
-### average_type
-This enables the average of maximum , minimum or sum values over the following xAxis_groupby settings: hour, day, month, year. It can take one of four values: None, max, min or sum.
-It is particularly useful for displaying such things as average monthly rainfall per month for all years.
-
-Example use to display average monthly rainfall
-xAxis_groupby = month
-aggregate_type = avg
-average_type = sum
-It does not matter whether you use rain or rainTotal
 
 ### gapSize
 * Example config: `gapSize = 3600000`
