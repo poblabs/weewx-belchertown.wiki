@@ -27,7 +27,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [time_length](#time_length)
     - [start_at_midnight](#start_at_midnight)
     - [start_at_whole_hour](#start_at_whole_hour)
-    - [start_at_beginning_of_month][#start_at_beginning_of_month)
+    - [start_at_beginning_of_month](#start_at_beginning_of_month)
     - [time_ago](#time_ago)
     - [day_specific](#day_specific)
     - [month_specific](#month_specific)
