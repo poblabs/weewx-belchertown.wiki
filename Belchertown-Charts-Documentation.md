@@ -26,6 +26,8 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [page_content](#page_content)
     - [time_length](#time_length)
     - [start_at_midnight](#start_at_midnight)
+    - [start_at_whole_hour](#start_at_whole_hour)
+    - [start_at_beginning_of_month][#start_at_beginning_of_month)
     - [time_ago](#time_ago)
     - [day_specific](#day_specific)
     - [month_specific](#month_specific)
@@ -351,6 +353,7 @@ This is an example for a char of hourly rain:
         aggregate_interval = hour
         start_at_whole_hour = true
         exporting = 1
+        gapsize = 3600
         [[[rain]]]
             observation_type=rain
             aggregate_type=sum
