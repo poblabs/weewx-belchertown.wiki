@@ -382,6 +382,7 @@ This is an example for a climatological chart of the last 12 months:
         start_at_beginning_of_month = true
         exporting = 1
         gapsize = 86400000
+        tooltip_date_format = "MMM YYYY"
         [[[rain]]]
             type = column
             aggregate_type = sum
