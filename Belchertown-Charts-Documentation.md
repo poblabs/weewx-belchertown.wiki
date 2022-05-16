@@ -40,6 +40,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
     - [observation_type](#observation_type)
     - [generate](#generate)
     - [aggregate_type](#aggregate_type-1)
+    - [unit](#unit)
     - [numberFormat](#numberformat)
     - [polar](#polar)
     - [width](#width)
@@ -524,6 +525,11 @@ aggregate_type = avg
 average_type = sum
 It does not matter whether you use rain or rainTotal
 ```
+
+### unit
+
+If you want to show an observation type in another unit than the standard unit of the selected unit group, then you can set
+the unit using this option.
 
 ### numberFormat
 Example config: 
