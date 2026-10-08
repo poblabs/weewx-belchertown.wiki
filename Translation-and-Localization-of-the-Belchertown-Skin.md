@@ -1,33 +1,152 @@
-# Localization - Modifying the Belchertown Skin for other Languages, Date/Time representations and Measurement systems #
+Every piece of text on a Belchertown site is a "label": the page headings, the menu, the forecast words, the chart buttons. Labels can be changed one at a time, or a whole language file can replace them all at once. This page explains both, and how to write a new language.
 
-## Philosophy ##
+Dates, numbers and units have their own settings, covered at the end.
 
-To make the Belchertown skin "localization friendly" virtually all of the text values displayed on the skin's web pages have been defined as variables in the skin.conf file. As a result, the variable values can be changed to the appropriate language in skin.conf or, to prevent them from being reset when the skin is updated, they can be added to the weewx.conf file.
+## Languages that come with the skin
 
-Proper formatting of dates and times displayed by the Belchertown skin relies upon the appropriate setting of the system **locale** on the computer running WeeWX.
+Belchertown 3.0 includes four language files, in the `lang` folder of the skin:
 
-Measurement system units used to display observation data (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are changed by adding entries to weewx.conf in the same way it is done for most WeeWX skins.
+| Language | Setting | File | Written by
+| -------- | ------- | ---- | ----------
+| Catalan | `lang = ca` | `lang/ca.conf` | Dani Talens, based on the German file
+| German | `lang = de` | `lang/de.conf` | Johanna Roedenbeck
+| French | `lang = fr` | `lang/fr.conf` | trollix
+| Italian | `lang = it` | `lang/it.conf` | Daniele Putti
 
-More detail on how to localize the Belchertown skin follows:
+Without a `lang` setting the site is in English.
 
-## Translating the Skin ##
+## Turn on a language
 
-The skin uses variable labels set to default values for virtually every text item and title on the generated web pages. This allows you to translate, or change, the words within the skin easily. You can either edit the variables listed in the `[Labels]` `[[Generic]]` section within skin.conf or, (the preferred method) **copy** these to weewx.conf's `[[[Labels]]]` `[[[[Generic]]]]` stanza and edit them there. If you edit them within skin.conf, your **changes will be lost on upgrades**. 
+1. Open `weewx.conf` in a text editor. It's at `/etc/weewx/weewx.conf` if you installed weewx as a package (`apt`, `yum`, `dnf`), or `~/weewx-data/weewx.conf` if you installed it with `pip`.
+2. Find the `[[Belchertown]]` section under `[StdReport]` and add a `lang` line:
 
-##  Date and Time Formatting for Your Locale ##
+   ```
+   [StdReport]
+       [[Belchertown]]
+           skin = Belchertown
+           lang = fr
+   ```
 
-Starting with version 0.9 of the skin virtually all date and time formats are managed by Javascript using the [moment.js](https://momentjs.com/docs/#/parsing/string-format/) library. You can read the thoughts, comments and commits of the skin's author [here](https://github.com/poblabs/weewx-belchertown/issues/56). Moment.js formats the date and time a lot more elegantly than Python. There are so many areas in this skin that use date and time that the author has chosen to let moment.js format these automatically based on the locale and timezone setting on the server running WeeWX. The downside is in order to change the way moment.js formats an item, you'll need to manually edit skins/Belchertown/js/belchertown.js.tmpl to make those updates.
+3. Save the file and restart weewx:
 
-If you notice date, time or timezone formatting that looks wrong, check to see what the system locale is set for on the computer running WeeWX. On most Linux systems you simply issue the `locale` command to do this. On Windows 10 machines, you can [check](https://www.isunshare.com/windows-10/change-system-locale-in-windows-10.html) the system locale in the Control Panel.  If necessary, please set the proper locale and timezone on your WeeWX server, and restart your server.
+   ```
+   sudo systemctl restart weewx
+   ```
 
-## Measurement System Units ##
+The pages change language at the next report.
 
-Measurement system units for observation values displayed by the Belchertown skin (*e.g.* <sup>o</sup>C *vs.* <sup>o</sup>F) are controlled by entries in the `[StdReport]` stanza of weewx.conf. A description of how to change those units to reflect the weewx user's desired display is [well documented](http://weewx.com/docs/customizing.htm#how_to_change_units "Changing Units") in the WeeWX Customization Guide.
+A language file can also set a few options. The German, French and Catalan files set `forecast_units = si` (metric forecasts) and `forecast_lang` (the language of Xweather alert text); the Italian file sets `forecast_units = ca`. Anything you set yourself under `[[[Extras]]]` in `weewx.conf` wins over the language file.
 
-Please note: setting the units used in the WeeWX database does **NOT** impact units used to show observation values. As described [here](http://weewx.com/docs/usersguide.htm#StdConvert "WeeWX User's Guide - StdConvert") in the WeeWX Users Guide, changes to the `[StdConvert]` WeeWX service has nothing to do with what units are displayed in plots or files.
+### Dates and numbers
 
-## Getting Help ##
+The month and day names, and whether numbers use a decimal point or a comma, follow the `belchertown_locale` option. Its default, `"auto"`, uses your server's setting. To choose one yourself:
 
-The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
+```
+[StdReport]
+    [[Belchertown]]
+        lang = fr
+        [[[Extras]]]
+            belchertown_locale = "fr_FR.UTF-8"
+```
 
-If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the poblabs/weewx-belchertown GitHub repository ([https://github.com/poblabs/weewx-belchertown/issues](https://github.com/poblabs/weewx-belchertown/issues "poblabs weewx-belchertown issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
+The locale must be installed on your server first (on Debian and Ubuntu, `sudo dpkg-reconfigure locales`). To change the date formats themselves, open "Dates and times in your language" under [Change the site title and other text](https://github.com/poblabs/weewx-belchertown#change-the-site-title-and-other-text) in the README.
+
+## Missing labels fall back to English
+
+A language file only needs the labels it changes. Any label it leaves out is taken from the English in `skins/Belchertown/skin.conf`, under `[Labels]` → `[[Generic]]`.
+
+So a partial translation works. The untranslated parts show in English until someone translates them.
+
+## Change one label without a language file
+
+To change a single piece of text, for example the home page heading, put that label under `[[[Labels]]]` → `[[[[Generic]]]]` in the `[[Belchertown]]` section of `weewx.conf`:
+
+```
+[StdReport]
+    [[Belchertown]]
+        skin = Belchertown
+        lang = fr
+        [[[Labels]]]
+            [[[[Generic]]]]
+                home_page_header = "La météo à Belchertown"
+                footer_copyright_text = "Ma station météo"
+```
+
+This works with or without a `lang` setting, and it wins over the language file. Put your changes here rather than in `skin.conf` or a file in `lang`: the skin's folder is replaced when you upgrade, and your changes there would be lost.
+
+The full list of labels is in `skin.conf` under `[Labels]` → `[[Generic]]`. The README's [Change the site title and other text](https://github.com/poblabs/weewx-belchertown#change-the-site-title-and-other-text) lists the most common ones.
+
+## Write a new language
+
+These steps make a file for a language the skin doesn't have yet. `xx` stands for the two-letter code of your language, for example `es` for Spanish or `nl` for Dutch.
+
+1. Open `skins/Belchertown/skin.conf` in a text editor and find the `[Labels]` section. Copy the whole `[[Generic]]` block under it, down to the next line that starts with a single `[` (that's `[Almanac]`).
+2. Make a new file with this at the top, then paste the block under it:
+
+   ```
+   # Language file for Spanish, by Your Name
+
+   [Labels]
+   ```
+
+3. Translate the text after each `=` sign. Leave the label names on the left as they are. You can delete any label you don't translate; it will show in English.
+4. Optional: copy the `[Almanac]` (moon phase names) and `[Units]` → `[[Labels]]` (the words for day, hour, minute) sections from one of the existing language files and translate those too.
+5. Save the file as `xx.conf` in the `skins/Belchertown/lang` folder, with UTF-8 encoding. Most text editors have an encoding choice in their Save As window.
+6. Add `lang = xx` under `[[Belchertown]]` in `weewx.conf`, restart weewx, and check every page.
+
+Keep a copy of your file outside the skin folder, because an upgrade replaces that folder. Better still, send it in so it comes with the skin (see [Share your translation](#share-your-translation)).
+
+### What still needs translating in 3.0
+
+Belchertown 3.0 added many labels that none of the four language files has yet. They show in English in every language today, and they're the best place to start if you'd like to help:
+
+* `view_toggle_title`, `view_dashboard`, `view_forecast`, `view_radar`, `view_charts` (the home page layout button)
+* `unit_toggle_title` and `menu_toggle_title` (the units and menu buttons)
+* every label that starts with `chart_builder_` (the chart builder page)
+* every label that starts with `onthisday_` (the "On this day" block)
+* the new `records_` labels: `records_yearly_rainfall`, `records_set_this_year`, `records_none_this_year`, `records_on_this_day`, `records_so_far`, `records_warmest`, `records_coldest`, `records_wettest`
+
+Some `onthisday_` labels contain `{year}` or `{date}`. Keep those words in braces exactly as they are; the skin fills in the year or date there.
+
+## Two things that break a language file
+
+The language files are read by the same reader as `weewx.conf` (called configobj). One mistake in a file stops the whole skin, not just the language. Before 3.0, a stray quote in `ca.conf` and a label listed twice in `it.conf` meant `lang = ca` and `lang = it` produced no site at all.
+
+Watch for these:
+
+* **Quotes must come in pairs.** If a text contains a comma, put the whole text in double quotes, or it is read as a list: `reports_click_here_link = "Cliquez ici,"`. If a text contains a double quote, wrap it in single quotes instead.
+* **Each label only once.** The same label name twice in a section is an error.
+* **`graphs_windDir_ordinals` must keep its quoting.** It is not plain text. It's a small piece of JavaScript that maps compass degrees to the letters on the wind direction chart. Change only the letters inside the double quotes, and keep the single quotes around the whole thing:
+
+  ```
+  graphs_windDir_ordinals = '{ 0: "N", 90: "E", 180: "S", 270: "O", 360: "N" }'
+  ```
+
+To check a file before you restart weewx, run this (with your file's name). It prints `ok`, or the line with the problem:
+
+```
+python3 -c "import configobj; configobj.ConfigObj('xx.conf', encoding='utf-8', file_error=True); print('ok')"
+```
+
+If you installed weewx with `pip`, use the Python in weewx's own environment instead of `python3`, for example `~/weewx-venv/bin/python3`.
+
+If the site stops updating after you add a language, look in the weewx log (`sudo journalctl -u weewx`) for an error that names the file.
+
+## Share your translation
+
+New and improved translations are welcome.
+
+1. Fork [poblabs/weewx-belchertown](https://github.com/poblabs/weewx-belchertown) on GitHub.
+2. Add or change only the file in `skins/Belchertown/lang`. Keep other changes out of the same pull request.
+3. Put your name in a comment at the top of the file, so you get credit.
+4. Open a pull request that says which language it is and which pages you checked.
+
+If you'd rather not use GitHub, attach the file to a new [issue](https://github.com/poblabs/weewx-belchertown/issues) instead.
+
+## Units
+
+Temperature, wind, rain and pressure units are not part of the language. They follow your weewx settings: see the README's [Use metric units](https://github.com/poblabs/weewx-belchertown#use-metric-units). Visitors can also switch between US and metric units with the [units button](https://github.com/poblabs/weewx-belchertown#units-button-f-or-c).
+
+## Getting help
+
+Ask in the skin's [Questions and help](https://github.com/poblabs/weewx-belchertown/discussions/categories/q-a) discussions. For a bug in the skin or a mistake in a language file, open an [issue](https://github.com/poblabs/weewx-belchertown/issues/new/choose).
