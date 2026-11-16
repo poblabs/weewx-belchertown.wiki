@@ -9,6 +9,6 @@ Everything that was in this wiki and in the README is there, kept up to date wit
 * [Live updates with MQTT](https://poblabs.github.io/weewx-belchertown/live-updates/) and [MQTT brokers](https://poblabs.github.io/weewx-belchertown/brokers/)
 * [Translations](https://poblabs.github.io/weewx-belchertown/translations/), [Adding a new observation](https://poblabs.github.io/weewx-belchertown/new-observations/) and [Troubleshooting](https://poblabs.github.io/weewx-belchertown/troubleshooting/)
 
-The pages below are the old wiki, no longer updated.
+The old wiki pages now link to their new homes.
 
 Questions: [GitHub Discussions](https://github.com/poblabs/weewx-belchertown/discussions). Found a bug? [Open an issue](https://github.com/poblabs/weewx-belchertown/issues/new/choose).
